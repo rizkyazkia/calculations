@@ -54,7 +54,7 @@
             <span class="inline-block w-3 h-3 rounded-sm bg-blue-500"></span>
             Cost Calculations And Estimates | Tridam Jaya
           </h1>
-          <!-- Badge status disembunyikan secara default di halaman kalkulator, hanya tampil di halaman admin -->
+          <!-- Badge status disembunyikan di halaman kalkulator, hanya tampil di halaman admin -->
           <span id="sheet-status-badge" class="hidden text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
             Memuat Sheets...
           </span>
@@ -89,7 +89,7 @@
   <!-- ===================================================================== -->
   <main id="page-calc" class="max-w-6xl mx-auto px-4 sm:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-    <!-- Kolom Kiri: Form Input (Tanpa Kolom Input Harga) -->
+    <!-- Kolom Kiri: Form Input -->
     <section class="lg:col-span-5 space-y-5 no-print">
 
       <!-- Card 1: Pilih Barang dari Katalog & Spesifikasi -->
@@ -364,7 +364,7 @@
 
     <div class="bg-sky-50 border border-sky-200 text-sky-900 px-4 py-3 rounded-xl text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
-        <strong>Sumber Data Terhubung:</strong> Daftar harga disinkronkan dari Google Sheets Anda dan disimpan sebagai cache lokal di browser. Untuk edit massal bersama tim, ubah langsung di tab <strong>Produk</strong> pada Google Sheets lalu klik <strong>Sinkronkan Sheets</strong>.
+        <strong>Sumber Data Terhubung:</strong> Perubahan daftar harga disimpan ke cache lokal dan otomatis disinkronkan ke Google Sheets Anda.
       </div>
       <button type="button" onclick="loadProductsFromSheet(true)"
         class="px-3 py-1.5 text-xs font-semibold bg-sky-700 hover:bg-sky-800 text-white rounded-lg transition shrink-0">
@@ -462,7 +462,7 @@
             <button type="button" onclick="loadProductsFromSheet(true)" class="px-2.5 py-1.5 text-xs font-medium bg-white hover:bg-slate-100 text-slate-700 rounded-lg border border-slate-300 transition">
               Import dari GSheet
             </button>
-            <button type="button" onclick="saveProductsToSheet()" class="px-2.5 py-1.5 text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg border border-emerald-700 transition">
+            <button type="button" onclick="saveProductsToSheet(true)" class="px-2.5 py-1.5 text-xs font-medium bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg border border-emerald-700 transition">
               Export ke GSheet
             </button>
             <button type="button" onclick="resetCatalogToDefault()" class="px-2.5 py-1.5 text-xs font-medium bg-rose-50 hover:bg-rose-100 text-rose-700 rounded-lg border border-rose-200 transition">
@@ -667,7 +667,7 @@
       }
     }
 
-    async function saveProductsToSheet() {
+    async function saveProductsToSheet(showAlertOnDone = false) {
       setSheetStatus('Mengirim ke Sheets...', 'neutral');
       try {
         await fetch(SHEET_API_URL, {
@@ -677,11 +677,15 @@
           body: JSON.stringify({ action: 'sync', products })
         });
         setSheetStatus('Google Sheets Terhubung', 'ok');
-        alert('Data berhasil dikirim ke Google Sheets.');
+        if (showAlertOnDone) {
+          alert('Data berhasil dikirim ke Google Sheets.');
+        }
       } catch (err) {
         console.error('Gagal export ke GSheet:', err);
-        setSheetStatus('Gagal Kirim ke Sheets', 'warn');
-        alert('Gagal mengirim data ke Google Sheets.');
+        setSheetStatus('Mode Cache Lokal', 'warn');
+        if (showAlertOnDone) {
+          alert('Gagal mengirim data ke Google Sheets. Data tetap tersimpan di cache lokal.');
+        }
       }
     }
 
@@ -693,7 +697,6 @@
       products.forEach((p) => {
         const opt = document.createElement('option');
         opt.value = p.id;
-        // Hanya tampilkan nama barang pada pilihan dropdown
         opt.textContent = p.name;
         select.appendChild(opt);
       });
@@ -1009,14 +1012,16 @@
 
       if (!name) return;
 
+      let targetId = editId;
       if (editId) {
         const idx = products.findIndex(p => p.id === editId);
         if (idx !== -1) {
           products[idx] = { id: editId, name, unit, dimUnit, length, width, price, accPrice };
         }
       } else {
+        targetId = 'prod-' + Date.now();
         products.push({
-          id: 'prod-' + Date.now(),
+          id: targetId,
           name,
           unit,
           dimUnit,
@@ -1028,10 +1033,11 @@
       }
 
       saveProductsToStorage();
-      populateProductSelect(editId || null);
+      populateProductSelect(targetId);
       renderAdminTable();
       cancelEditProduct();
       calculateAll();
+      saveProductsToSheet(false);
     }
 
     function startEditProduct(id) {
@@ -1069,6 +1075,7 @@
       populateProductSelect();
       renderAdminTable();
       calculateAll();
+      saveProductsToSheet(false);
     }
 
     function resetCatalogToDefault() {
@@ -1078,6 +1085,7 @@
       populateProductSelect();
       renderAdminTable();
       calculateAll();
+      saveProductsToSheet(false);
     }
 
     document.querySelectorAll('.unit-btn').forEach((btn) => {
