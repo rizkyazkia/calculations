@@ -317,8 +317,8 @@
               </tr>
               <tr>
                 <td class="px-5 py-3 font-medium text-slate-700">Jumlah Keping</td>
-                <td class="px-5 py-3 text-slate-600" id="tbl-single-pieces">1 panel</td>
-                <td class="px-5 py-3 font-semibold text-slate-900" id="tbl-total-pieces">10 panel</td>
+                <td class="px-5 py-3 text-slate-600" id="tbl-single-pieces">1 keping</td>
+                <td class="px-5 py-3 font-semibold text-slate-900" id="tbl-total-pieces">10 keping</td>
               </tr>
               <tr>
                 <td class="px-5 py-3 font-medium text-slate-700">Harga Material</td>
@@ -344,7 +344,7 @@
         <div class="flex items-center justify-between">
           <div>
             <h3 class="font-semibold text-slate-800 text-sm">Visualisasi Susunan <span id="vis-item-name">Raised Floor Steel Cementitious (HPL)</span></h3>
-            <p class="text-xs text-slate-500" id="grid-caption">Menampilkan 10 panel (5 kolom × 2 baris)</p>
+            <p class="text-xs text-slate-500" id="grid-caption">Menampilkan 10 keping (5 kolom × 2 baris)</p>
           </div>
           <span class="text-xs px-2.5 py-1 bg-slate-100 text-slate-600 rounded-md font-medium" id="grid-dim-badge">
             3.00 m × 1.20 m
@@ -693,7 +693,8 @@
       products.forEach((p) => {
         const opt = document.createElement('option');
         opt.value = p.id;
-        opt.textContent = `${p.name} (${formatRupiah(p.price)} / ${p.unit})`;
+        // Hanya tampilkan nama barang pada pilihan dropdown
+        opt.textContent = p.name;
         select.appendChild(opt);
       });
 
