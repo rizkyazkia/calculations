@@ -113,7 +113,7 @@
 
         <!-- Preset Ukuran Standar -->
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1.5">Preset Ukuran Standar (1 Keping)</label>
+          <label class="block text-xs font-medium text-slate-600 mb-1.5">Preset Ukuran Standar (1 <span class="unit-label">Panel</span>)</label>
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="applyPreset(60, 60, 'cm')" class="px-2.5 py-1 text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 rounded-md border border-slate-200 transition">
               60 × 60 cm (Standar)
@@ -175,7 +175,7 @@
               <span class="unit-label text-sm font-medium text-slate-600 bg-slate-100 px-3 py-2 rounded-lg border border-slate-200 whitespace-nowrap">Panel</span>
             </div>
             <p id="sqm-to-panel-info" class="hidden text-[11px] text-blue-600 font-medium mt-1">
-              Setara dengan 28 keping ukuran 60×60 cm
+              Setara dengan 28 <span class="unit-label">Panel</span> ukuran 60×60 cm
             </p>
           </div>
 
@@ -294,23 +294,23 @@
                 <td class="px-5 py-3 font-semibold text-slate-900" id="tbl-total-area">3.60 m²</td>
               </tr>
               <tr>
-                <td class="px-5 py-3 font-medium text-slate-700">Jumlah Keping</td>
-                <td class="px-5 py-3 text-slate-600" id="tbl-single-pieces">1 keping</td>
-                <td class="px-5 py-3 font-semibold text-slate-900" id="tbl-total-pieces">10 keping</td>
+                <td class="px-5 py-3 font-medium text-slate-700">Jumlah <span class="unit-label">Panel</span></td>
+                <td class="px-5 py-3 text-slate-600" id="tbl-single-pieces">1 Panel</td>
+                <td class="px-5 py-3 font-semibold text-slate-900" id="tbl-total-pieces">10 Panel</td>
               </tr>
               <tr>
                 <td class="px-5 py-3 font-medium text-slate-700">Total Harga Material</td>
-                <td class="px-5 py-3 text-slate-400">-</td>
+                <td class="px-5 py-3" id="tbl-single-mat"></td>
                 <td class="px-5 py-3 font-semibold text-slate-900" id="tbl-total-mat">Rp 2.500.000</td>
               </tr>
               <tr id="row-accessory" class="hidden">
                 <td class="px-5 py-3 font-medium text-slate-700">Total Aksesori (Pedestal & Stringer)</td>
-                <td class="px-5 py-3 text-slate-400">-</td>
+                <td class="px-5 py-3" id="tbl-single-acc"></td>
                 <td class="px-5 py-3 font-semibold text-slate-900" id="tbl-total-acc">Rp 450.000</td>
               </tr>
               <tr class="bg-blue-50/40">
                 <td class="px-5 py-3 font-bold text-slate-800">Total Harga Keseluruhan</td>
-                <td class="px-5 py-3 text-slate-400">-</td>
+                <td class="px-5 py-3" id="tbl-single-grand"></td>
                 <td class="px-5 py-3 font-bold text-blue-700 text-base" id="tbl-total-grand">Rp 2.500.000</td>
               </tr>
             </tbody>
@@ -322,7 +322,7 @@
         <div class="flex items-center justify-between">
           <div>
             <h3 class="font-semibold text-slate-800 text-sm">Visualisasi Susunan <span id="vis-item-name">Raised Floor Steel Cementitious (HPL)</span></h3>
-            <p class="text-xs text-slate-500" id="grid-caption">Menampilkan 10 keping (5 kolom × 2 baris)</p>
+            <p class="text-xs text-slate-500" id="grid-caption">Menampilkan 10 Panel (5 kolom × 2 baris)</p>
           </div>
           <span class="text-xs px-2.5 py-1 bg-slate-100 text-slate-600 rounded-md font-medium" id="grid-dim-badge">
             3.00 m × 1.20 m
@@ -629,7 +629,7 @@
       const sqmInfo = document.getElementById('sqm-to-panel-info');
       if (currentUnit === 'm²' && currentMode === 'qty' && singleAreaM2 > 0) {
         sqmInfo.classList.remove('hidden');
-        sqmInfo.textContent = `Setara dengan ${pieceCount} keping ukuran ${formatNumber(singleLenCm, 0)}×${formatNumber(singleWidCm, 0)} cm`;
+        sqmInfo.textContent = `Setara dengan ${pieceCount} ${currentUnit} ukuran ${formatNumber(singleLenCm, 0)}×${formatNumber(singleWidCm, 0)} cm`;
       } else {
         sqmInfo.classList.add('hidden');
       }
@@ -645,7 +645,7 @@
       document.getElementById('res-total-dim').textContent = `${formatNumber(totalLenM, 2)} × ${formatNumber(totalWidM, 2)} m`;
       document.getElementById('res-dim-cm').textContent = `${formatNumber(totalLenCm, 0)} × ${formatNumber(totalWidCm, 0)} cm`;
       document.getElementById('res-total-area').textContent = `${formatNumber(totalAreaM2, 2)} m²`;
-      document.getElementById('res-single-area').textContent = `${formatNumber(singleAreaM2, 2)} m² / ${currentUnit.toLowerCase()}`;
+      document.getElementById('res-single-area').textContent = `${formatNumber(singleAreaM2, 2)} m² / ${currentUnit}`;
       document.getElementById('res-total-price').textContent = formatRupiah(totalGrandCost);
       document.getElementById('res-total-price-note').textContent = enableAcc
         ? 'Material + aksesori'
@@ -665,26 +665,29 @@
       document.getElementById('tbl-total-wid').textContent = `${formatNumber(totalWidCm, 0)} cm (${formatNumber(totalWidM, 2)} m)`;
       document.getElementById('tbl-single-area').textContent = `${formatNumber(singleAreaM2, 2)} m²`;
       document.getElementById('tbl-total-area').textContent = `${formatNumber(totalAreaM2, 2)} m²`;
-      document.getElementById('tbl-single-pieces').textContent = `1 keping`;
-      document.getElementById('tbl-total-pieces').textContent = `${pieceCount} keping`;
+      document.getElementById('tbl-single-pieces').textContent = `1 ${currentUnit}`;
+      document.getElementById('tbl-total-pieces').textContent = `${pieceCount} ${currentUnit}`;
 
+      document.getElementById('tbl-single-mat').textContent = '';
       document.getElementById('tbl-total-mat').textContent = formatRupiah(totalMatCost);
 
       const rowAcc = document.getElementById('row-accessory');
       if (enableAcc) {
         rowAcc.classList.remove('hidden');
+        document.getElementById('tbl-single-acc').textContent = '';
         document.getElementById('tbl-total-acc').textContent = formatRupiah(totalAccCost);
       } else {
         rowAcc.classList.add('hidden');
       }
 
+      document.getElementById('tbl-single-grand').textContent = '';
       document.getElementById('tbl-total-grand').textContent = formatRupiah(totalGrandCost);
 
       renderVisualGrid(pieceCount, cols, rows, totalLenM, totalWidM);
 
       lastSummaryText = [
         `Estimasi: ${itemName}`,
-        `Kebutuhan: ${qtyDisplay} (${pieceCount} keping)`,
+        `Kebutuhan: ${qtyDisplay} (${pieceCount} ${currentUnit})`,
         `Dimensi Rangkaian: ${formatNumber(totalLenM, 2)} x ${formatNumber(totalWidM, 2)} m`,
         `Luas Area: ${formatNumber(totalAreaM2, 2)} m²`,
         `Estimasi Total Harga: ${formatRupiah(totalGrandCost)}`
@@ -706,12 +709,12 @@
       for (let i = 0; i < renderCount; i++) {
         const tile = document.createElement('div');
         tile.className = 'panel-tile';
-        tile.title = `Keping #${i + 1}`;
+        tile.title = `${currentUnit} #${i + 1}`;
         gridEl.appendChild(tile);
       }
 
-      const cappedNote = pieceCount > maxTiles ? ` (ditampilkan ${maxTiles} keping pertama)` : '';
-      captionEl.textContent = `Menampilkan ${pieceCount} keping (${cols} kolom × ${rows} baris)${cappedNote}`;
+      const cappedNote = pieceCount > maxTiles ? ` (ditampilkan ${maxTiles} ${currentUnit} pertama)` : '';
+      captionEl.textContent = `Menampilkan ${pieceCount} ${currentUnit} (${cols} kolom × ${rows} baris)${cappedNote}`;
       badgeEl.textContent = `${formatNumber(totalLenM, 2)} m × ${formatNumber(totalWidM, 2)} m`;
     }
 
