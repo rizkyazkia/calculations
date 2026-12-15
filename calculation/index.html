@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cost Calculations And Estimates</title>
+  <title>Cost Calculations And Estimates | Tridam Jaya</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -51,7 +51,7 @@
       <div>
         <h1 class="text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-2">
           <span class="inline-block w-3 h-3 rounded-sm bg-blue-500"></span>
-          Cost Calculations And Estimates  |  Tridam Jaya
+          Cost Calculations And Estimates | Tridam Jaya
         </h1>
         <p class="text-slate-400 text-xs sm:text-sm mt-0.5">
           Hitung dimensi panjang, lebar, luas area, dan rincian biaya per satuan maupun total kebutuhan.
@@ -74,23 +74,31 @@
     <!-- Kolom Kiri: Form Input -->
     <section class="lg:col-span-5 space-y-5 no-print">
 
-      <!-- Card 1: Satuan Barang & Spesifikasi 1 Item -->
+      <!-- Card 1: Nama Barang, Satuan & Spesifikasi 1 Item -->
       <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
           <h2 class="font-semibold text-slate-800 text-sm uppercase tracking-wider">1. Spesifikasi 1 Satuan Barang</h2>
           <span class="text-xs font-medium px-2 py-0.5 bg-blue-50 text-blue-700 rounded-md" id="badge-unit">Satuan: Panel</span>
         </div>
 
+        <!-- Input Nama Barang -->
+        <div>
+          <label for="item-name" class="block text-xs font-medium text-slate-600 mb-1">Nama Barang / Material</label>
+          <input type="text" id="item-name" value="Raised Floor" placeholder="Contoh: Raised Floor Calcium Sulphate / HPL"
+            class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold text-slate-800" />
+        </div>
+
         <!-- Pemilih Satuan Jumlah Barang -->
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1.5">Satuan Jumlah Barang</label>
-          <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5" id="unit-selector">
+          <label class="block text-xs font-medium text-slate-600 mb-1.5">Satuan Jumlah / Harga Barang</label>
+          <div class="grid grid-cols-4 gap-1.5" id="unit-selector">
             <button type="button" data-unit="Panel" class="unit-btn active px-2 py-1.5 text-xs font-medium rounded-lg border border-blue-600 bg-blue-600 text-white transition">Panel</button>
             <button type="button" data-unit="Unit" class="unit-btn px-2 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">Unit</button>
             <button type="button" data-unit="Pcs" class="unit-btn px-2 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">Pcs</button>
+            <button type="button" data-unit="m²" class="unit-btn px-2 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">Meter Persegi (m²)</button>
             <button type="button" data-unit="Lembar" class="unit-btn px-2 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">Lembar</button>
             <button type="button" data-unit="Set" class="unit-btn px-2 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">Set</button>
-            <button type="button" data-unit="Kustom" class="unit-btn px-2 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">Kustom</button>
+            <button type="button" data-unit="Kustom" class="unit-btn col-span-2 px-2 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">Satuan Kustom...</button>
           </div>
           <!-- Input Satuan Kustom (Muncul jika "Kustom" dipilih) -->
           <div id="custom-unit-wrapper" class="hidden mt-2">
@@ -101,7 +109,7 @@
 
         <!-- Preset Ukuran Standar -->
         <div>
-          <label class="block text-xs font-medium text-slate-600 mb-1.5">Preset Ukuran Standar</label>
+          <label class="block text-xs font-medium text-slate-600 mb-1.5">Preset Ukuran Standar (1 Keping)</label>
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="applyPreset(60, 60, 'cm')" class="px-2.5 py-1 text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 rounded-md border border-slate-200 transition">
               60 × 60 cm (Standar)
@@ -146,7 +154,7 @@
             <input type="number" id="unit-price" value="250000" min="0" step="1000"
               class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold text-slate-800" />
           </div>
-          <p class="text-[11px] text-slate-500 mt-1">
+          <p class="text-[11px] text-slate-500 mt-1" id="price-conversion-note">
             Estimasi harga per m²: <span id="price-per-sqm" class="font-semibold text-slate-700">Rp 694.444</span> / m²
           </p>
         </div>
@@ -175,10 +183,13 @@
               Masukkan Jumlah <span class="unit-label font-semibold text-slate-800">Panel</span>
             </label>
             <div class="flex items-center gap-2">
-              <input type="number" id="total-qty" value="10" min="1" step="1"
+              <input type="number" id="total-qty" value="10" min="0.1" step="any"
                 class="w-full px-3 py-2 text-base border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-bold text-blue-700" />
-              <span class="unit-label text-sm font-medium text-slate-600 bg-slate-100 px-3 py-2 rounded-lg border border-slate-200">Panel</span>
+              <span class="unit-label text-sm font-medium text-slate-600 bg-slate-100 px-3 py-2 rounded-lg border border-slate-200 whitespace-nowrap">Panel</span>
             </div>
+            <p id="sqm-to-panel-info" class="hidden text-[11px] text-blue-600 font-medium mt-1">
+              Setara dengan 28 keping panel ukuran 60×60 cm
+            </p>
           </div>
 
           <div>
@@ -263,9 +274,12 @@
 
       <!-- Tabel Perbandingan: 1 Satuan vs Total Kebutuhan -->
       <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden card-shadow">
-        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-          <h3 class="font-semibold text-slate-800 text-sm">Perbandingan Rincian: 1 <span class="unit-label">Panel</span> vs Total</h3>
-          <button onclick="copySummary()" id="btn-copy" class="no-print text-xs font-medium text-blue-600 hover:text-blue-800 flex items-center gap-1">
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider font-semibold text-blue-600 block" id="res-item-name-badge">Raised Floor</span>
+            <h3 class="font-semibold text-slate-800 text-sm">Perbandingan Rincian: 1 <span class="unit-label">Panel</span> vs Total</h3>
+          </div>
+          <button onclick="copySummary()" id="btn-copy" class="no-print text-xs font-medium text-blue-600 hover:text-blue-800 flex items-center gap-1 shrink-0">
             Salin Ringkasan
           </button>
         </div>
@@ -274,11 +288,15 @@
             <thead class="text-xs text-slate-500 uppercase bg-slate-50/50 border-b border-slate-200">
               <tr>
                 <th class="px-5 py-3">Parameter</th>
-                <th class="px-5 py-3">1 <span class="unit-label">Panel</span></th>
+                <th class="px-5 py-3" id="th-single-label">1 Panel</th>
                 <th class="px-5 py-3 font-bold text-blue-700" id="th-total-label">Total (10 Panel)</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="px-5 py-3 font-medium text-slate-700">Nama Barang</td>
+                <td class="px-5 py-3 font-semibold text-slate-800" colspan="2" id="tbl-item-name">Raised Floor</td>
+              </tr>
               <tr>
                 <td class="px-5 py-3 font-medium text-slate-700">Panjang</td>
                 <td class="px-5 py-3 text-slate-600" id="tbl-single-len">60 cm (0.60 m)</td>
@@ -293,6 +311,11 @@
                 <td class="px-5 py-3 font-medium text-slate-700">Luas Area</td>
                 <td class="px-5 py-3 text-slate-600" id="tbl-single-area">0.36 m²</td>
                 <td class="px-5 py-3 font-semibold text-slate-900" id="tbl-total-area">3.60 m²</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-medium text-slate-700">Jumlah Keping</td>
+                <td class="px-5 py-3 text-slate-600" id="tbl-single-pieces">1 panel</td>
+                <td class="px-5 py-3 font-semibold text-slate-900" id="tbl-total-pieces">10 panel</td>
               </tr>
               <tr>
                 <td class="px-5 py-3 font-medium text-slate-700">Harga Material</td>
@@ -318,7 +341,7 @@
       <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm card-shadow space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <h3 class="font-semibold text-slate-800 text-sm">Visualisasi Susunan <span class="unit-label">Panel</span></h3>
+            <h3 class="font-semibold text-slate-800 text-sm">Visualisasi Susunan <span id="vis-item-name">Raised Floor</span></h3>
             <p class="text-xs text-slate-500" id="grid-caption">Menampilkan 10 panel (5 kolom × 2 baris)</p>
           </div>
           <span class="text-xs px-2.5 py-1 bg-slate-100 text-slate-600 rounded-md font-medium" id="grid-dim-badge">
@@ -342,6 +365,12 @@
       return 'Rp ' + Math.round(num).toLocaleString('id-ID');
     }
 
+    // Ambil nama barang aktif
+    function getItemName() {
+      const val = document.getElementById('item-name').value.trim();
+      return val || 'Raised Floor';
+    }
+
     // Ambil nama satuan aktif
     function getActiveUnit() {
       if (currentUnit === 'Kustom') {
@@ -351,13 +380,19 @@
       return currentUnit;
     }
 
-    // Update semua teks satuan di halaman
-    function updateUnitLabels() {
+    // Update semua teks satuan & nama barang di halaman
+    function updateLabels() {
       const unitName = getActiveUnit();
+      const itemName = getItemName();
+
       document.getElementById('badge-unit').textContent = `Satuan: ${unitName}`;
       document.querySelectorAll('.unit-label').forEach(el => {
         el.textContent = unitName;
       });
+
+      document.getElementById('res-item-name-badge').textContent = itemName;
+      document.getElementById('tbl-item-name').textContent = itemName;
+      document.getElementById('vis-item-name').textContent = itemName;
     }
 
     // Event Listener Tombol Pemilih Satuan
@@ -370,7 +405,17 @@
         btn.classList.add('active', 'bg-blue-600', 'text-white', 'border-blue-600');
         btn.classList.remove('bg-slate-50', 'text-slate-700', 'border-slate-200');
 
+        const prevUnit = currentUnit;
         currentUnit = btn.dataset.unit;
+
+        // Sesuaikan default harga saat berpindah ke/dari m²
+        const priceInput = document.getElementById('unit-price');
+        if (currentUnit === 'm²' && prevUnit !== 'm²' && parseFloat(priceInput.value) === 250000) {
+          priceInput.value = 700000;
+        } else if (currentUnit !== 'm²' && prevUnit === 'm²' && parseFloat(priceInput.value) === 700000) {
+          priceInput.value = 250000;
+        }
+
         const customWrapper = document.getElementById('custom-unit-wrapper');
         if (currentUnit === 'Kustom') {
           customWrapper.classList.remove('hidden');
@@ -435,9 +480,11 @@
 
     // Fungsi Utama Kalkulasi
     function calculate() {
-      updateUnitLabels();
+      updateLabels();
       const unitName = getActiveUnit();
-      const unitLower = unitName.toLowerCase();
+      const itemName = getItemName();
+      const isSqmMode = currentUnit === 'm²';
+      const unitLower = isSqmMode ? 'm²' : unitName.toLowerCase();
 
       // 1. Dimensi 1 Satuan dalam meter
       const dimUnit = document.getElementById('dim-unit').value;
@@ -454,71 +501,132 @@
 
       // Harga per 1 satuan
       const unitPrice = parseFloat(document.getElementById('unit-price').value) || 0;
-      const pricePerSqm = singleAreaM2 > 0 ? unitPrice / singleAreaM2 : 0;
-      document.getElementById('price-per-sqm').textContent = formatRupiah(pricePerSqm);
+      const conversionNoteEl = document.getElementById('price-conversion-note');
+
+      if (isSqmMode) {
+        const pricePerPiece = unitPrice * singleAreaM2;
+        conversionNoteEl.innerHTML = `Setara harga per 1 keping (${Math.round(singleLenCm)}×${Math.round(singleWidCm)} cm): <span class="font-semibold text-slate-700">${formatRupiah(pricePerPiece)}</span> / keping`;
+      } else {
+        const pricePerSqm = singleAreaM2 > 0 ? unitPrice / singleAreaM2 : 0;
+        conversionNoteEl.innerHTML = `Estimasi harga per m²: <span class="font-semibold text-slate-700">${formatRupiah(pricePerSqm)}</span> / m²`;
+      }
 
       // 2. Hitung Jumlah & Dimensi Total
-      let baseQty = 1;
+      const useWaste = document.getElementById('enable-waste').checked;
+      const wastePct = useWaste ? (parseFloat(document.getElementById('waste-percent').value) || 0) : 0;
+
+      let baseUnitQty = 1;
+      let finalUnitQty = 1;
+      let extraUnitQty = 0;
+      let basePieces = 1;
+      let finalPieces = 1;
       let cols = 1;
       let rows = 1;
 
+      const sqmInfoEl = document.getElementById('sqm-to-panel-info');
+
       if (currentMode === 'qty') {
-        baseQty = Math.max(1, Math.floor(parseFloat(document.getElementById('total-qty').value) || 1));
-        rows = Math.max(1, Math.min(baseQty, Math.floor(parseFloat(document.getElementById('grid-rows').value) || 1)));
-        cols = Math.ceil(baseQty / rows);
+        const inputVal = Math.max(0.01, parseFloat(document.getElementById('total-qty').value) || 1);
+
+        if (isSqmMode) {
+          baseUnitQty = inputVal;
+          extraUnitQty = baseUnitQty * (wastePct / 100);
+          finalUnitQty = baseUnitQty + extraUnitQty;
+
+          basePieces = singleAreaM2 > 0 ? Math.max(1, Math.ceil(baseUnitQty / singleAreaM2)) : 1;
+          finalPieces = singleAreaM2 > 0 ? Math.max(1, Math.ceil(finalUnitQty / singleAreaM2)) : 1;
+
+          sqmInfoEl.classList.remove('hidden');
+          sqmInfoEl.textContent = `Kebutuhan fisik: ${finalPieces} keping ukuran ${Math.round(singleLenCm)}×${Math.round(singleWidCm)} cm (luas terpasang ${(finalPieces * singleAreaM2).toFixed(2)} m²)`;
+        } else {
+          baseUnitQty = Math.max(1, Math.floor(inputVal));
+          extraUnitQty = Math.ceil(baseUnitQty * (wastePct / 100));
+          finalUnitQty = baseUnitQty + extraUnitQty;
+
+          basePieces = baseUnitQty;
+          finalPieces = finalUnitQty;
+          sqmInfoEl.classList.add('hidden');
+        }
+
+        rows = Math.max(1, Math.min(basePieces, Math.floor(parseFloat(document.getElementById('grid-rows').value) || 1)));
+        cols = Math.ceil(basePieces / rows);
       } else {
+        sqmInfoEl.classList.add('hidden');
         const roomLen = parseFloat(document.getElementById('room-length').value) || 0;
         const roomWid = parseFloat(document.getElementById('room-width').value) || 0;
         cols = singleLenM > 0 ? Math.ceil(roomLen / singleLenM) : 1;
         rows = singleWidM > 0 ? Math.ceil(roomWid / singleWidM) : 1;
-        baseQty = Math.max(1, cols * rows);
-      }
+        basePieces = Math.max(1, cols * rows);
 
-      // Waste / Cadangan
-      const useWaste = document.getElementById('enable-waste').checked;
-      const wastePct = useWaste ? (parseFloat(document.getElementById('waste-percent').value) || 0) : 0;
-      const extraQty = Math.ceil(baseQty * (wastePct / 100));
-      const finalQty = baseQty + extraQty;
+        if (isSqmMode) {
+          baseUnitQty = basePieces * singleAreaM2;
+          extraUnitQty = baseUnitQty * (wastePct / 100);
+          finalUnitQty = baseUnitQty + extraUnitQty;
+          finalPieces = singleAreaM2 > 0 ? Math.ceil(finalUnitQty / singleAreaM2) : basePieces;
+        } else {
+          baseUnitQty = basePieces;
+          extraUnitQty = Math.ceil(baseUnitQty * (wastePct / 100));
+          finalUnitQty = baseUnitQty + extraUnitQty;
+          finalPieces = finalUnitQty;
+        }
+      }
 
       // Total Dimensi Rangkaian
       const totalLenM = cols * singleLenM;
       const totalWidM = rows * singleWidM;
-      const totalAreaM2 = finalQty * singleAreaM2;
+      const totalAreaM2 = isSqmMode ? finalUnitQty : (finalPieces * singleAreaM2);
 
       // Aksesori
       const useAcc = document.getElementById('enable-accessory').checked;
       const accPrice = useAcc ? (parseFloat(document.getElementById('accessory-price').value) || 0) : 0;
 
       const singleGrand = unitPrice + accPrice;
-      const totalMatPrice = finalQty * unitPrice;
-      const totalAccPrice = finalQty * accPrice;
+      const totalMatPrice = finalUnitQty * unitPrice;
+      const totalAccPrice = finalUnitQty * accPrice;
       const totalGrandPrice = totalMatPrice + totalAccPrice;
 
       // 3. Render ke Kartu Ringkasan
-      document.getElementById('res-total-qty').textContent = `${finalQty.toLocaleString('id-ID')} ${unitName}`;
+      const formattedTotalQty = isSqmMode
+        ? `${Number(finalUnitQty.toFixed(2)).toLocaleString('id-ID')} m²`
+        : `${finalUnitQty.toLocaleString('id-ID')} ${unitName}`;
+
+      document.getElementById('res-total-qty').textContent = formattedTotalQty;
       document.getElementById('res-qty-note').textContent = useWaste
-        ? `Termasuk +${extraQty} ${unitLower} cadangan (${wastePct}%)`
-        : 'Tanpa cadangan waste';
+        ? `Termasuk +${isSqmMode ? extraUnitQty.toFixed(2) : extraUnitQty} ${unitLower} cadangan (${wastePct}%)`
+        : (isSqmMode ? `${finalPieces} keping fisik` : 'Tanpa cadangan waste');
 
       document.getElementById('res-total-dim').textContent = `${totalLenM.toFixed(2)} × ${totalWidM.toFixed(2)} m`;
       document.getElementById('res-dim-cm').textContent = `${Math.round(totalLenM * 100)} × ${Math.round(totalWidM * 100)} cm`;
 
       document.getElementById('res-total-area').textContent = `${totalAreaM2.toFixed(2)} m²`;
-      document.getElementById('res-single-area').textContent = `${singleAreaM2.toFixed(2)} m² / ${unitLower}`;
+      document.getElementById('res-single-area').textContent = isSqmMode
+        ? `${singleAreaM2.toFixed(2)} m² / keping`
+        : `${singleAreaM2.toFixed(2)} m² / ${unitLower}`;
 
       document.getElementById('res-total-price').textContent = formatRupiah(totalGrandPrice);
       document.getElementById('res-unit-price-note').textContent = `@ ${formatRupiah(singleGrand)} / ${unitLower}`;
 
       // 4. Render ke Tabel Perbandingan
-      document.getElementById('th-total-label').textContent = `Total (${finalQty} ${unitName})`;
-      document.getElementById('tbl-single-len').textContent = `${Math.round(singleLenCm)} cm (${singleLenM.toFixed(2)} m)`;
+      document.getElementById('th-single-label').textContent = isSqmMode ? '1 m² (Referensi)' : `1 ${unitName}`;
+      document.getElementById('th-total-label').textContent = `Total (${formattedTotalQty})`;
+
+      if (isSqmMode) {
+        document.getElementById('tbl-single-len').textContent = `100 cm (1.00 m) — keping ${Math.round(singleLenCm)} cm`;
+        document.getElementById('tbl-single-wid').textContent = `100 cm (1.00 m) — keping ${Math.round(singleWidCm)} cm`;
+        document.getElementById('tbl-single-area').textContent = `1.00 m²`;
+        const piecesPerSqm = singleAreaM2 > 0 ? (1 / singleAreaM2).toFixed(2) : '-';
+        document.getElementById('tbl-single-pieces').textContent = `± ${piecesPerSqm} keping`;
+      } else {
+        document.getElementById('tbl-single-len').textContent = `${Math.round(singleLenCm)} cm (${singleLenM.toFixed(2)} m)`;
+        document.getElementById('tbl-single-wid').textContent = `${Math.round(singleWidCm)} cm (${singleWidM.toFixed(2)} m)`;
+        document.getElementById('tbl-single-area').textContent = `${singleAreaM2.toFixed(2)} m²`;
+        document.getElementById('tbl-single-pieces').textContent = `1 ${unitLower}`;
+      }
+
       document.getElementById('tbl-total-len').textContent = `${Math.round(totalLenM * 100)} cm (${totalLenM.toFixed(2)} m)`;
-
-      document.getElementById('tbl-single-wid').textContent = `${Math.round(singleWidCm)} cm (${singleWidM.toFixed(2)} m)`;
       document.getElementById('tbl-total-wid').textContent = `${Math.round(totalWidM * 100)} cm (${totalWidM.toFixed(2)} m)`;
-
-      document.getElementById('tbl-single-area').textContent = `${singleAreaM2.toFixed(2)} m²`;
       document.getElementById('tbl-total-area').textContent = `${totalAreaM2.toFixed(2)} m²`;
+      document.getElementById('tbl-total-pieces').textContent = `${finalPieces} keping`;
 
       document.getElementById('tbl-single-mat').textContent = formatRupiah(unitPrice);
       document.getElementById('tbl-total-mat').textContent = formatRupiah(totalMatPrice);
@@ -536,13 +644,13 @@
       document.getElementById('tbl-total-grand').textContent = formatRupiah(totalGrandPrice);
 
       // 5. Render Visualisasi Grid
-      renderVisualGrid(baseQty, cols, rows, unitName, singleLenCm, singleWidCm, totalLenM, totalWidM);
+      renderVisualGrid(basePieces, cols, rows, itemName, singleLenCm, singleWidCm, totalLenM, totalWidM);
     }
 
-    function renderVisualGrid(qty, cols, rows, unitName, sLen, sWid, tLen, tWid) {
+    function renderVisualGrid(pieces, cols, rows, itemName, sLen, sWid, tLen, tWid) {
       const grid = document.getElementById('visual-grid');
-      const maxRender = 200; // Batasi DOM agar tetap ringan jika input ribuan
-      const renderCount = Math.min(qty, maxRender);
+      const maxRender = 200;
+      const renderCount = Math.min(pieces, maxRender);
 
       grid.style.gridTemplateColumns = `repeat(${Math.min(cols, 25)}, minmax(24px, 1fr))`;
       grid.innerHTML = '';
@@ -550,7 +658,7 @@
       for (let i = 1; i <= renderCount; i++) {
         const tile = document.createElement('div');
         tile.className = 'panel-tile flex items-center justify-center text-[10px] font-medium text-white/90 select-none';
-        tile.title = `${unitName} #${i} (${Math.round(sLen)}×${Math.round(sWid)} cm)`;
+        tile.title = `${itemName} #${i} (${Math.round(sLen)}×${Math.round(sWid)} cm)`;
         if (renderCount <= 60) {
           tile.textContent = i;
         }
@@ -558,28 +666,30 @@
       }
 
       document.getElementById('grid-caption').textContent =
-        qty > maxRender
-          ? `Menampilkan ${maxRender} dari ${qty} ${unitName.toLowerCase()} (${cols} kolom × ${rows} baris)`
-          : `Susunan ${qty} ${unitName.toLowerCase()} (${cols} kolom × ${rows} baris)`;
+        pieces > maxRender
+          ? `Menampilkan ${maxRender} dari ${pieces} keping (${cols} kolom × ${rows} baris)`
+          : `Susunan ${pieces} keping (${cols} kolom × ${rows} baris)`;
 
       document.getElementById('grid-dim-badge').textContent = `${tLen.toFixed(2)} m × ${tWid.toFixed(2)} m`;
     }
 
     // Salin Ringkasan ke Clipboard
     function copySummary() {
+      const itemName = getItemName();
       const unitName = getActiveUnit();
       const totalQty = document.getElementById('res-total-qty').textContent;
-      const singleDim = document.getElementById('tbl-single-len').textContent.split(' ')[0] + '×' + document.getElementById('tbl-single-wid').textContent;
+      const totalPieces = document.getElementById('tbl-total-pieces').textContent;
       const totalDim = document.getElementById('res-total-dim').textContent;
       const totalArea = document.getElementById('res-total-area').textContent;
       const unitPrice = document.getElementById('tbl-single-grand').textContent;
       const totalPrice = document.getElementById('res-total-price').textContent;
 
       const text = [
-        `*ESTIMASI KEBUTUHAN RAISED FLOOR*`,
-        `• Ukuran 1 ${unitName}: ${singleDim}`,
-        `• Harga 1 ${unitName}: ${unitPrice}`,
-        `• Jumlah Kebutuhan: ${totalQty}`,
+        `*ESTIMASI KEBUTUHAN MATERIAL — TRIDAM JAYA*`,
+        `• Nama Barang: ${itemName}`,
+        `• Ukuran 1 Keping: ${document.getElementById('panel-length').value}×${document.getElementById('panel-width').value} ${document.getElementById('dim-unit').value}`,
+        `• Harga per 1 ${unitName}: ${unitPrice}`,
+        `• Jumlah Kebutuhan: ${totalQty} (${totalPieces})`,
         `• Total Dimensi Rangkaian: ${totalDim}`,
         `• Total Luas Area: ${totalArea}`,
         `• *Total Estimasi Harga: ${totalPrice}*`
@@ -595,6 +705,7 @@
 
     // Reset Form ke Default
     function resetForm() {
+      document.getElementById('item-name').value = 'Raised Floor';
       document.getElementById('panel-length').value = 60;
       document.getElementById('panel-width').value = 60;
       document.getElementById('dim-unit').value = 'cm';
