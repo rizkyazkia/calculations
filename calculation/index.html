@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>harga CAC Tridam</title>
+  <title>Harga CAC | Tridam</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -12,38 +12,12 @@
       background-color: #f8fafc;
       color: #0f172a;
     }
-    .empty-tag {
-      display: inline-flex;
-      align-items: center;
-      padding: 1px 7px;
-      font-size: 10px;
-      font-weight: 600;
-      line-height: 1.4;
-      border-radius: 9999px;
-      background-color: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fde68a;
-      white-space: nowrap;
-    }
-    .empty-tag-light {
-      display: inline-flex;
-      align-items: center;
-      padding: 1px 7px;
-      font-size: 10px;
-      font-weight: 600;
-      line-height: 1.4;
-      border-radius: 9999px;
-      background-color: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      white-space: nowrap;
-    }
     .spec-line {
       display: block;
       padding-left: 0.25rem;
     }
     .spec-scroll-area {
-      max-height: 430px;
+      max-height: 360px;
       overflow-y: auto;
       scrollbar-width: thin;
       scrollbar-color: #cbd5e1 #f1f5f9;
@@ -62,6 +36,24 @@
     .spec-scroll-area::-webkit-scrollbar-thumb:hover {
       background: #94a3b8;
     }
+    .status-emerald-badge {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      box-shadow: 0 2px 7px rgba(5, 150, 105, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+      border: 1px solid #047857;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .legend-pill {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      backdrop-filter: blur(6px);
+      transition: transform 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .legend-pill:hover {
+      transform: translateY(-1px);
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(255, 255, 255, 0.11);
+    }
     @media print {
       .no-print { display: none !important; }
       body { background-color: #ffffff; }
@@ -74,14 +66,14 @@
 
   <!-- Header -->
   <header class="bg-slate-900 text-white py-5 px-4 sm:px-8 shadow-md">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <h1 class="text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-2">
           <span class="inline-block w-3 h-3 rounded-sm bg-blue-500"></span>
-          harga CAC Tridam
+          Harga CAC | Tridam
         </h1>
         <p class="text-slate-400 text-xs sm:text-sm mt-0.5">
-          Perhitungan Full row &amp; Single row berbasis acuan Raised Floor dan Wall Dummy.
+          Perhitungan TYPE CACS (Full row &amp; Single row) 
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2 no-print">
@@ -93,21 +85,18 @@
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 sm:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+  <main class="max-w-7xl mx-auto px-4 sm:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
 
     <!-- Kolom Kiri: Form Input -->
     <section class="lg:col-span-5 space-y-5 no-print">
 
       <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
 
-        <!-- 1. Pilih Full Row atau Single Row -->
+        <!-- 1. TYPE CACS -->
         <div class="space-y-2 border-b border-slate-100 pb-4">
-          <div class="flex items-center justify-between gap-2">
-            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
-              1. Pilihan Baris (Full row / Single row)
-            </label>
-            <span id="tag-row-type"></span>
-          </div>
+          <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
+            1. TYPE CACS
+          </label>
           <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-lg">
             <button type="button" id="btn-full-row" onclick="setRowType('full')"
               class="py-2 text-xs font-semibold rounded-md bg-blue-600 text-white shadow-sm transition">
@@ -120,73 +109,83 @@
           </div>
         </div>
 
-        <!-- 2. Form Jumlah dengan Acuan Raised Floor -->
-        <div class="space-y-2 border-b border-slate-100 pb-4">
-          <div class="flex items-center justify-between gap-2">
-            <label for="rf-ref-input" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
-              2. Jumlah Acuan Raised Floor
-            </label>
-            <span id="tag-rf-ref"></span>
-          </div>
+        <!-- 2. VOLUME CACS & LEBAR CAC (MANUAL) -->
+        <div class="space-y-3 border-b border-slate-100 pb-4">
+          <label for="rf-ref-input" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
+            2. VOLUME CACS 
+          </label>
           <div class="flex items-center gap-2">
-            <input type="number" id="rf-ref-input" value="" min="0" step="any"
-              placeholder="Masukkan jumlah Raised Floor..."
+            <input type="number" id="rf-ref-input" value="" min="0" step="any" placeholder="..."
               class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-bold text-blue-700" />
             <span class="text-xs font-medium text-slate-600 bg-slate-100 px-3 py-2 rounded-lg border border-slate-200 whitespace-nowrap">
               Raised Floor
             </span>
           </div>
+
+          <div class="space-y-1 pt-1">
+            <label for="cac-width-input" class="block text-xs font-medium text-slate-700">
+              Lebar CAC 
+            </label>
+            <div class="flex items-center gap-2">
+              <input type="number" id="cac-width-input" value="" min="0" step="any" placeholder="..."
+                class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-bold text-slate-800" />
+              <span class="text-xs font-medium text-slate-600 bg-slate-100 px-3 py-2 rounded-lg border border-slate-200 whitespace-nowrap">
+                RF
+              </span>
+            </div>
+          </div>
         </div>
 
-        <!-- 3. Wall Dummy -->
+        <!-- 4. Wall Dummy -->
         <div class="space-y-3 border-b border-slate-100 pb-4">
           <h2 class="text-xs font-semibold text-slate-700 uppercase tracking-wider">
-            3. Wall Dummy
+            4. WALL DUMMY
           </h2>
 
-          <!-- Full row: meminta Wall Dummy -->
+          <!-- Full row: input wall dummy manual 600 & 800 -->
           <div id="full-row-dummy-box" class="space-y-2.5">
+            <div class="p-3 rounded-lg bg-blue-50/70 border border-blue-200 flex items-center justify-between gap-2 text-xs">
+              <span class="font-medium text-blue-900">(Full row)</span>
+              <span class="font-bold text-blue-700" id="full-auto-dummy-display"></span>
+            </div>
+
             <div class="space-y-1">
-              <div class="flex items-center justify-between gap-2">
-                <label for="full-dummy-600" class="block text-xs font-medium text-slate-700">
-                  Wall Dummy Panel 600x22000 (m2)
-                </label>
-                <span id="tag-full-dummy-600"></span>
-              </div>
-              <input type="number" id="full-dummy-600" value="" min="0" step="any"
-                placeholder="Masukkan jumlah Wall Dummy 600x22000..."
+              <label for="full-dummy-600" class="block text-xs font-medium text-slate-700">
+                Wall Dummy Panel Manual 600 x 22.000 mm (ea)
+              </label>
+              <input type="number" id="full-dummy-600" value="" min="0" step="1" placeholder="..."
                 class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold" />
             </div>
 
             <div class="space-y-1">
-              <div class="flex items-center justify-between gap-2">
-                <label for="full-dummy-800" class="block text-xs font-medium text-slate-700">
-                  Wall Dummy Panel 800x22000 (m2)
-                </label>
-                <span id="tag-full-dummy-800"></span>
-              </div>
-              <input type="number" id="full-dummy-800" value="" min="0" step="any"
-                placeholder="Masukkan jumlah Wall Dummy 800x22000..."
+              <label for="full-dummy-800" class="block text-xs font-medium text-slate-700">
+                Wall Dummy Panel Manual 800 x 22.000 mm (ea)
+              </label>
+              <input type="number" id="full-dummy-800" value="" min="0" step="1" placeholder="..."
                 class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold" />
             </div>
           </div>
 
-          <!-- Single row: otomatis ada + tambahan sebagian manual -->
+          <!-- Single row: otomatis dalam satuan ea + tambahan manual -->
           <div id="single-row-dummy-box" class="hidden space-y-3">
             <div class="p-3 rounded-lg bg-blue-50/70 border border-blue-200 flex items-center justify-between gap-2 text-xs">
-              <span class="font-medium text-blue-900">Wall Dummy Otomatis (Single row)</span>
+              <span class="font-medium text-blue-900">(600 &amp; 800 mm)</span>
               <span class="font-bold text-blue-700" id="auto-dummy-display"></span>
             </div>
 
             <div class="space-y-1">
-              <div class="flex items-center justify-between gap-2">
-                <label for="single-manual-dummy" class="block text-xs font-medium text-slate-700">
-                  Tambahan Wall Dummy Manual (m2)
-                </label>
-                <span id="tag-single-manual-dummy"></span>
-              </div>
-              <input type="number" id="single-manual-dummy" value="" min="0" step="any"
-                placeholder="Masukkan tambahan Wall Dummy manual..."
+              <label for="single-manual-dummy" class="block text-xs font-medium text-slate-700">
+                Tambahan Wall Dummy Manual 600 mm (ea)
+              </label>
+              <input type="number" id="single-manual-dummy" value="" min="0" step="1" placeholder="Isi tambahan manual 600 mm"
+                class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold" />
+            </div>
+
+            <div class="space-y-1">
+              <label for="single-manual-dummy-800" class="block text-xs font-medium text-slate-700">
+                Tambahan Wall Dummy Manual 800 mm (ea)
+              </label>
+              <input type="number" id="single-manual-dummy-800" value="" min="0" step="1" placeholder="Isi tambahan manual 800 mm"
                 class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold" />
             </div>
           </div>
@@ -216,16 +215,44 @@
 
     </section>
 
-    <!-- Kolom Kanan: Total Harga Keseluruhan & Rincian Spesifikasi Item (Scrollable) -->
+    <!-- Kolom Kanan: TOTAL HARGA CACS / SET & Rincian Spesifikasi Item -->
     <section class="lg:col-span-7 space-y-5">
 
-      <!-- Total Harga Keseluruhan -->
-      <div class="bg-blue-600 text-white p-5 rounded-xl shadow-sm card-shadow flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <p class="text-xs text-blue-100 font-medium uppercase tracking-wider">Total Harga Keseluruhan</p>
-          <p class="text-2xl sm:text-3xl font-bold mt-1" id="hero-total-price"></p>
+      <!-- TOTAL HARGA CACS / SET -->
+      <div class="bg-blue-600 text-white p-5 rounded-xl shadow-sm card-shadow space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <p class="text-xs text-blue-100 font-medium uppercase tracking-wider">TOTAL HARGA CACS / SET</p>
+            <p class="text-2xl sm:text-3xl font-bold mt-1" id="hero-total-price">Rp 0</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="text-xs text-blue-100" id="hero-row-label"></div>
+            <button type="button" onclick="toggleAuditBreakdown()" id="btn-toggle-audit"
+              class="no-print px-2.5 py-1 text-[11px] font-medium bg-white/15 hover:bg-white/25 text-white rounded-md border border-white/25 transition">
+              Cek Rincian Harga
+            </button>
+          </div>
         </div>
-        <div class="text-xs text-blue-100" id="hero-row-label"></div>
+
+        <!-- Panel Audit Harga per Item -->
+        <div id="audit-breakdown-box" class="hidden no-print bg-white text-slate-800 rounded-lg p-3 text-xs overflow-x-auto">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-bold text-slate-700 uppercase tracking-wider text-[11px]">Rincian Kalkulasi per Item</span>
+            <span class="text-[11px] text-slate-500" id="audit-width-label">Lebar CAC: 4 RF</span>
+          </div>
+          <table class="w-full text-left border-collapse text-[11px]">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-1.5 px-2">Item</th>
+                <th class="py-1.5 px-2 text-right">Qty</th>
+                <th class="py-1.5 px-2">Satuan</th>
+                <th class="py-1.5 px-2 text-right">Harga Satuan</th>
+                <th class="py-1.5 px-2 text-right">Total</th>
+              </tr>
+            </thead>
+            <tbody id="audit-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
       </div>
 
       <!-- Rincian Spesifikasi Item dengan Scroll -->
@@ -233,7 +260,7 @@
         <div class="px-5 py-4 bg-gradient-to-r from-slate-900 to-slate-800 text-white flex items-center justify-between gap-3">
           <div>
             <h3 class="font-semibold text-sm sm:text-base tracking-tight">Rincian Spesifikasi Item</h3>
-            <p class="text-[11px] text-slate-300 mt-0.5">ITEM DESCRIPTION &amp; DETAILED SPECIFICATION (SCROLL)</p>
+            <p class="text-[11px] text-slate-300 mt-0.5">ITEM DESCRIPTION &amp; DETAILED SPECIFICATION </p>
           </div>
           <button type="button" onclick="copySpecSummary()" id="btn-copy"
             class="no-print px-3 py-1.5 text-xs font-medium bg-white/10 hover:bg-white/20 text-white rounded-lg border border-white/15 transition shrink-0">
@@ -259,12 +286,90 @@
       </div>
 
     </section>
+
+    <!-- Full Width Bawah: Project Time line -->
+    <section class="lg:col-span-12">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden card-shadow">
+        <!-- Header Card + Legenda Status Seragam Warna & Simbol Berbeda -->
+        <div class="px-6 py-4 bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-base sm:text-lg tracking-tight">Project Time line</h3>
+              <p class="text-xs text-slate-300">Jadwal Pelaksanaan Pekerjaan (klik sel minggu untuk mengubah simbol status)</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Done 100% -->
+            <div class="legend-pill flex items-center gap-2.5 text-white px-3.5 py-1.5 rounded-xl">
+              <span class="status-emerald-badge w-6 h-6 rounded-md inline-flex items-center justify-center text-white text-xs font-extrabold shrink-0">
+                ✓
+              </span>
+              <span class="text-xs font-semibold tracking-tight whitespace-nowrap">Done 100%</span>
+            </div>
+
+            <!-- Progres in % -->
+            <div class="legend-pill flex items-center gap-2.5 text-white px-3.5 py-1.5 rounded-xl">
+              <span class="status-emerald-badge w-6 h-6 rounded-md inline-flex items-center justify-center text-white text-xs font-extrabold shrink-0">
+                ➤
+              </span>
+              <span class="text-xs font-semibold tracking-tight whitespace-nowrap">Progres in %</span>
+            </div>
+
+            <!-- End Date -->
+            <div class="legend-pill flex items-center gap-2.5 text-white px-3.5 py-1.5 rounded-xl">
+              <span class="status-emerald-badge w-6 h-6 rounded-md inline-flex items-center justify-center text-white text-xs font-extrabold shrink-0">
+                ⚑
+              </span>
+              <span class="text-xs font-semibold tracking-tight whitespace-nowrap">End Date</span>
+            </div>
+
+            <button type="button" onclick="resetTimelineDefault()"
+              class="no-print px-3 py-1.5 text-xs font-medium bg-white/10 hover:bg-white/20 text-white rounded-xl border border-white/15 transition">
+              Reset Jadwal
+            </button>
+          </div>
+        </div>
+
+        <!-- Tabel Gantt Chart Full-Width -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm border-collapse min-w-[920px]">
+            <thead>
+              <tr class="bg-slate-800 text-white border-b border-slate-700">
+                <th rowspan="2" class="border-r border-slate-700 px-4 py-3 text-center text-xs font-bold uppercase tracking-wider w-16 align-middle">
+                  NO
+                </th>
+                <th rowspan="2" class="border-r border-slate-700 px-5 py-3 text-left text-xs font-bold uppercase tracking-wider w-[28%] align-middle">
+                  SCOPE OF WORK
+                </th>
+                <th colspan="7" class="bg-sky-600 text-white px-4 py-2.5 text-center text-xs font-bold uppercase tracking-widest border-b border-sky-500">
+                  DURATION
+                </th>
+              </tr>
+              <tr class="bg-sky-500 text-slate-950 font-bold text-xs">
+                <th class="border-r border-sky-400/80 px-3 py-2.5 text-center w-[9%]">Week-1</th>
+                <th class="border-r border-sky-400/80 px-3 py-2.5 text-center w-[9%]">Week-2</th>
+                <th class="border-r border-sky-400/80 px-3 py-2.5 text-center w-[9%]">Week-3</th>
+                <th class="border-r border-sky-400/80 px-3 py-2.5 text-center w-[9%]">Week-4</th>
+                <th class="border-r border-sky-400/80 px-3 py-2.5 text-center w-[9%]">Week-5</th>
+                <th class="border-r border-sky-400/80 px-3 py-2.5 text-center w-[9%]">Week-6</th>
+                <th class="px-3 py-2.5 text-center w-[9%]">Week-7</th>
+              </tr>
+            </thead>
+            <tbody id="timeline-tbody" class="divide-y divide-slate-200 bg-white text-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <script>
-    // =========================================================================
-    // DATA ITEM DESCRIPTION & DETAILED SPECIFICATION + ANGKA BARIS 8-13
-    // =========================================================================
     const ITEM_SPECS = [
       {
         itemDescription: 'Double door Containment',
@@ -309,17 +414,31 @@
         ]
       },
       {
-        itemDescription: 'Wall Dummy Panel',
+        itemDescription: 'Wall Dummy Panel otomatis',
         detailedSpecification: [
           '- Polycarbonate 6mm with aluminium frame',
-          '- Size 600mm X 22000mm'
+          '- Size 600mm X 22.000mm'
         ]
       },
       {
-        itemDescription: 'Wall Dummy Panel',
+        itemDescription: 'Wall Dummy Panel manual',
         detailedSpecification: [
           '- Polycarbonate 6mm with aluminium frame',
-          '- Size 800mm X 22000mm'
+          '- Size 600mm X 22.000mm'
+        ]
+      },
+      {
+        itemDescription: 'Wall Dummy Panel otomatis',
+        detailedSpecification: [
+          '- Polycarbonate 6mm with aluminium frame',
+          '- Size 800mm X 22.000mm'
+        ]
+      },
+      {
+        itemDescription: 'Wall Dummy Panel manual',
+        detailedSpecification: [
+          '- Polycarbonate 6mm with aluminium frame',
+          '- Size 800mm X 22.000mm'
         ]
       },
       {
@@ -328,7 +447,14 @@
           '- Polycarbonate 6mm with aluminium frame'
         ]
       },
-  
+      {
+        itemDescription: 'Control Box Roof Pivot Closure',
+        detailedSpecification: [
+          '- Note: Complete with power supply 24 Volt and integration with fire system.',
+          '- Power Supply 24 Volt',
+          '- 19 Box for Power Supply dim. 2RU'
+        ]
+      },
       {
         itemDescription: 'Cable Power for Pivot Ceiling Integrated to Fire Alarm',
         detailedSpecification: [
@@ -369,36 +495,55 @@
       }
     ];
 
-    const ROW_8_TO_13_FIGURES = {
-      row8CablePivotTotal: 100 * 100000,         // 10.000.000
-      row9CableToMcfaTotal: 100 * 65000,        // 6.500.000
-      row10CableToCeilingTotal: 100 * 40000,    // 4.000.000
-      row11TrayConduitTotal: 50 * 500000,       // 25.000.000
-      row12SupportMaterialTotal: 1 * 3425000,   // 3.425.000
-      row13InstallTestCommTotal: 2 * 2800000    // 5.600.000
-    };
+    const DEFAULT_TIMELINE_ROWS = [
+      { no: 1, scope: 'Preparation & Purchase Materials', weeks: ['progress', null, null, null, null, null, null] },
+      { no: 2, scope: 'Fabrication', weeks: [null, 'progress', 'progress', null, null, null, null] },
+      { no: 3, scope: 'HACS  Installation', weeks: [null, null, 'progress', 'progress', 'progress', null, null] },
+      { no: 4, scope: 'Cleaning & Finishing', weeks: [null, null, null, null, 'progress', null, null] },
+      { no: 5, scope: 'TestCom', weeks: [null, null, null, null, 'progress', null, null] }
+    ];
 
+    const TIMELINE_CYCLE = [null, 'progress', 'done', 'enddate'];
+    let timelineState = DEFAULT_TIMELINE_ROWS.map(r => ({ ...r, weeks: [...r.weeks] }));
+
+    // Sesuai formula sheet (contoh G11 = E5 * 6850000 untuk 4 RF dan E5 * 6350000 untuk 3 RF)
     const CATALOG_SPEC = {
       doubleDoorQty: 2,
-      doubleDoorRate: 29150000,
-      ceilingFixedQty: 0,
+      doubleDoorRateFull: 29150000,
+      doubleDoorRateSingle: 27030000,
       ceilingFixedRate: 4570000,
       ceilingPivotRate: 5904200,
+      containmentLightingRate: 500000,
       structureQty: 1,
-      structureRatePerRaisedFloor: 6850000,
-      lightingQty: 0,
-      lightingRate: 500000,
+      baseWidthRf: 3,
+      structureBaseRatePerVol: 6350000,
+      structureRateSlopePerRf: 500000,
+      autoDummy600PerVolume: 1,
       wallDummy600Rate: 4002560,
+      autoDummy800PerVolume: 1,
       wallDummy800Rate: 6800000,
-      blankPanelModuleWidth: 0.6,
-      blankPanelModuleDepth: 0.4,
-      blankPanelSideFactor: 4,
+      blankPanelM2PerVolume: 0.48,
       blankPanelRate: 2995000,
       controlBoxQty: 1,
-      controlBoxRate: 20200000
+      controlBoxRate: 20200000,
+      cablePivotQty: 100,
+      cablePivotRate: 100000,
+      cableToMcfaQty: 100,
+      cableToMcfaRate: 65000,
+      cableToPowerRoomQty: 0,
+      cableToPowerRoomRate: 35000,
+      cableToCeilingQty: 100,
+      cableToCeilingRate: 40000,
+      trayConduitQty: 50,
+      trayConduitRate: 500000,
+      supportQty: 1,
+      supportBaseRatePerVol: 1587500,
+      supportRateSlopePerRf: 125000,
+      installTestCommPerVolume: 1,
+      installTestCommRate: 2800000
     };
 
-    let currentRowType = 'full'; // 'full' | 'single'
+    let currentRowType = 'full';
     let savedItems = [];
     let lastCopiedText = '';
 
@@ -408,17 +553,6 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
-    }
-
-    function getEmptyTagHtml(label = 'Belum terisi', light = false) {
-      const cls = light ? 'empty-tag-light' : 'empty-tag';
-      return `<span class="${cls}">${escapeHtml(label)}</span>`;
-    }
-
-    function setTagEl(id, isEmpty, label = 'Belum terisi') {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.innerHTML = isEmpty ? getEmptyTagHtml(label) : '';
     }
 
     function formatRupiah(num) {
@@ -434,8 +568,113 @@
       });
     }
 
+    function parseInputNum(id) {
+      const el = document.getElementById(id);
+      if (!el) return { raw: '', val: 0, hasValue: false };
+      const raw = String(el.value ?? '').trim();
+      const num = parseFloat(raw);
+      const valid = raw !== '' && Number.isFinite(num) && num > 0;
+      return { raw, val: valid ? num : 0, hasValue: valid };
+    }
+
+    function toggleAuditBreakdown() {
+      const box = document.getElementById('audit-breakdown-box');
+      if (box) box.classList.toggle('hidden');
+    }
+
+    function resetAllInputs() {
+      ['rf-ref-input', 'cac-width-input', 'full-dummy-600', 'full-dummy-800', 'single-manual-dummy', 'single-manual-dummy-800'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      recalculate();
+    }
+
+    function toggleTimelineWeek(rowIdx, weekIdx) {
+      if (!timelineState[rowIdx]) return;
+      const cur = timelineState[rowIdx].weeks[weekIdx] ?? null;
+      const nextIdx = (TIMELINE_CYCLE.indexOf(cur) + 1) % TIMELINE_CYCLE.length;
+      timelineState[rowIdx].weeks[weekIdx] = TIMELINE_CYCLE[nextIdx];
+      renderTimelineTable();
+    }
+
+    function resetTimelineDefault() {
+      timelineState = DEFAULT_TIMELINE_ROWS.map(r => ({ ...r, weeks: [...r.weeks] }));
+      renderTimelineTable();
+    }
+
+    function renderTimelineCellContent(status) {
+      if (status === 'done') {
+        return `
+          <div class="w-full h-7 rounded-md status-emerald-badge flex items-center justify-center text-white text-xs font-extrabold" title="Done 100%">
+            ✓
+          </div>
+        `;
+      }
+      if (status === 'progress') {
+        return `
+          <div class="w-full h-7 rounded-md status-emerald-badge flex items-center justify-center text-white text-xs font-extrabold" title="Progres in %">
+            ➤
+          </div>
+        `;
+      }
+      if (status === 'enddate') {
+        return `
+          <div class="w-full h-7 rounded-md status-emerald-badge flex items-center justify-center text-white text-xs font-extrabold" title="End Date">
+            ⚑
+          </div>
+        `;
+      }
+      return `
+        <div class="w-full h-7 rounded-md border border-dashed border-transparent group-hover:border-slate-300 transition-colors"></div>
+      `;
+    }
+
+    function renderTimelineTable() {
+      const tbody = document.getElementById('timeline-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      timelineState.forEach((row, rIdx) => {
+        const tr = document.createElement('tr');
+        tr.className = rIdx % 2 === 1 ? 'bg-slate-50/70 hover:bg-sky-50/40 transition-colors' : 'bg-white hover:bg-sky-50/40 transition-colors';
+
+        const activeWeeksCount = row.weeks.filter(Boolean).length;
+        const durationBadge = activeWeeksCount > 0
+          ? `<span class="text-[11px] font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full whitespace-nowrap">${activeWeeksCount} Minggu</span>`
+          : '';
+
+        const weekCellsHtml = row.weeks.map((status, wIdx) => {
+          return `
+            <td onclick="toggleTimelineWeek(${rIdx}, ${wIdx})"
+              title="Klik untuk ganti status Week-${wIdx + 1} (Kosong / Progres in % / Done 100% / End Date)"
+              class="group border-r last:border-r-0 border-slate-200 px-2 py-2.5 cursor-pointer select-none">
+              ${renderTimelineCellContent(status)}
+            </td>
+          `;
+        }).join('');
+
+        tr.innerHTML = `
+          <td class="border-r border-slate-200 px-4 py-3 text-center">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-slate-700 font-bold text-xs">
+              ${row.no}
+            </span>
+          </td>
+          <td class="border-r border-slate-200 px-5 py-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-slate-900">${escapeHtml(row.scope)}</span>
+              ${durationBadge}
+            </div>
+          </td>
+          ${weekCellsHtml}
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
     function renderSpecRincianTable() {
       const tbody = document.getElementById('spec-rincian-tbody');
+      if (!tbody) return;
       tbody.innerHTML = '';
 
       const lines = ['ITEM DESCRIPTION & DETAILED SPECIFICATION:'];
@@ -446,13 +685,13 @@
 
         const itemHtml = hasItem
           ? `<span class="font-semibold text-slate-800">${escapeHtml(row.itemDescription)}</span>`
-          : getEmptyTagHtml('Belum terisi');
+          : '';
 
         const specHtml = hasSpec
           ? row.detailedSpecification
               .map(line => `<span class="spec-line text-slate-600 text-xs sm:text-[13px] leading-relaxed">${escapeHtml(line)}</span>`)
               .join('')
-          : getEmptyTagHtml('Belum terisi');
+          : '';
 
         const tr = document.createElement('tr');
         tr.className = 'hover:bg-blue-50/30 transition-colors align-top';
@@ -462,7 +701,7 @@
         `;
         tbody.appendChild(tr);
 
-        lines.push(`- ${hasItem ? row.itemDescription : 'Belum terisi'}: ${hasSpec ? row.detailedSpecification.join(' | ') : 'Belum terisi'}`);
+        lines.push(`- ${hasItem ? row.itemDescription : ''}: ${hasSpec ? row.detailedSpecification.join(' | ') : ''}`);
       });
 
       lastCopiedText = lines.join('\n');
@@ -476,131 +715,154 @@
       const singleBox = document.getElementById('single-row-dummy-box');
 
       if (currentRowType === 'full') {
-        btnFull.className = 'py-2 text-xs font-semibold rounded-md bg-blue-600 text-white shadow-sm transition';
-        btnSingle.className = 'py-2 text-xs font-semibold rounded-md text-slate-700 hover:text-slate-900 transition';
-        fullBox.classList.remove('hidden');
-        singleBox.classList.add('hidden');
+        if (btnFull) btnFull.className = 'py-2 text-xs font-semibold rounded-md bg-blue-600 text-white shadow-sm transition';
+        if (btnSingle) btnSingle.className = 'py-2 text-xs font-semibold rounded-md text-slate-700 hover:text-slate-900 transition';
+        if (fullBox) fullBox.classList.remove('hidden');
+        if (singleBox) singleBox.classList.add('hidden');
       } else {
-        btnSingle.className = 'py-2 text-xs font-semibold rounded-md bg-blue-600 text-white shadow-sm transition';
-        btnFull.className = 'py-2 text-xs font-semibold rounded-md text-slate-700 hover:text-slate-900 transition';
-        singleBox.classList.remove('hidden');
-        fullBox.classList.add('hidden');
+        if (btnSingle) btnSingle.className = 'py-2 text-xs font-semibold rounded-md bg-blue-600 text-white shadow-sm transition';
+        if (btnFull) btnFull.className = 'py-2 text-xs font-semibold rounded-md text-slate-700 hover:text-slate-900 transition';
+        if (singleBox) singleBox.classList.remove('hidden');
+        if (fullBox) fullBox.classList.add('hidden');
       }
 
       recalculate();
     }
 
     function hitungTotalHargaCac() {
-      const rfEl = document.getElementById('rf-ref-input');
-      const rfRaw = rfEl.value.trim();
-      const raisedFloorQty = Math.max(0, parseFloat(rfRaw) || 0);
-      const hasRaisedFloor = rfRaw !== '' && raisedFloorQty > 0;
+      const rf = parseInputNum('rf-ref-input');
+      const cacWidthInp = parseInputNum('cac-width-input');
+      const d600Man = parseInputNum('full-dummy-600');
+      const d800Man = parseInputNum('full-dummy-800');
+      const sMan600 = parseInputNum('single-manual-dummy');
+      const sMan800 = parseInputNum('single-manual-dummy-800');
 
-      const d600Raw = document.getElementById('full-dummy-600').value.trim();
-      const d800Raw = document.getElementById('full-dummy-800').value.trim();
-      const hasFull600 = d600Raw !== '' && (parseFloat(d600Raw) || 0) > 0;
-      const hasFull800 = d800Raw !== '' && (parseFloat(d800Raw) || 0) > 0;
+      const volumeCacsQty = rf.val;
+      const hasVolumeCacs = rf.hasValue;
+      const hasAnyInput = hasVolumeCacs || cacWidthInp.hasValue || d600Man.hasValue || d800Man.hasValue || sMan600.hasValue || sMan800.hasValue;
 
-      const singleManRaw = document.getElementById('single-manual-dummy').value.trim();
-      const hasSingleManual = singleManRaw !== '' && (parseFloat(singleManRaw) || 0) > 0;
+      const cacWidthValue = cacWidthInp.hasValue ? cacWidthInp.val : 4;
+      const deltaRf = cacWidthValue - CATALOG_SPEC.baseWidthRf;
+      const structTarifPerVol = CATALOG_SPEC.structureBaseRatePerVol + (deltaRf * CATALOG_SPEC.structureRateSlopePerRf);
+      const suppTarifPerVol = CATALOG_SPEC.supportBaseRatePerVol + (deltaRf * CATALOG_SPEC.supportRateSlopePerRf);
 
-      const hasAnyInput = hasRaisedFloor || hasFull600 || hasFull800 || hasSingleManual;
+      // Harga satuan Containment Structure (ls) = Volume CACS * tarif/RF (sesuai =E5*6850000 di sheet)
+      const structureUnitPrice = volumeCacsQty * structTarifPerVol;
+      const supportUnitPrice = volumeCacsQty * suppTarifPerVol;
 
       if (!hasAnyInput) {
         return {
           rowType: currentRowType,
           rowTypeLabel: currentRowType === 'full' ? 'Full row' : 'Single row',
-          hasRaisedFloor: false,
-          hasFull600: false,
-          hasFull800: false,
-          hasSingleManual: false,
+          cacWidthValue,
+          hasVolumeCacs: false,
           hasAnyInput: false,
-          autoDummyQty: 0,
+          autoDummy600: 0,
+          autoDummy800: 0,
+          structTarifPerVol,
+          structureUnitPrice,
+          lines: [],
           grandTotal: 0
         };
       }
 
-      const totalDoubleDoor = CATALOG_SPEC.doubleDoorQty * CATALOG_SPEC.doubleDoorRate;
-      const totalCeilingFixed = CATALOG_SPEC.ceilingFixedQty * CATALOG_SPEC.ceilingFixedRate;
-      const totalCeilingPivot = raisedFloorQty * CATALOG_SPEC.ceilingPivotRate;
-      const structureUnitPrice = raisedFloorQty * CATALOG_SPEC.structureRatePerRaisedFloor;
-      const totalStructure = CATALOG_SPEC.structureQty * structureUnitPrice;
-      const totalLighting = CATALOG_SPEC.lightingQty * CATALOG_SPEC.lightingRate;
+      const autoDummy600 = (currentRowType === 'single' && hasVolumeCacs)
+        ? Math.round(volumeCacsQty * CATALOG_SPEC.autoDummy600PerVolume)
+        : 0;
+      const autoDummy800 = (currentRowType === 'single' && hasVolumeCacs)
+        ? Math.round(volumeCacsQty * CATALOG_SPEC.autoDummy800PerVolume)
+        : 0;
 
-      let dummy600Qty = 0;
-      let dummy800Qty = 0;
-      let autoDummyQty = 0;
-      let manualDummyQty = 0;
+      const manualDummy600 = currentRowType === 'full' ? d600Man.val : sMan600.val;
+      const manualDummy800 = currentRowType === 'full' ? d800Man.val : sMan800.val;
 
-      if (currentRowType === 'full') {
-        dummy600Qty = Math.max(0, parseFloat(d600Raw) || 0);
-        dummy800Qty = Math.max(0, parseFloat(d800Raw) || 0);
-      } else {
-        autoDummyQty = hasRaisedFloor ? Number((raisedFloorQty * 0.6 * 2.1).toFixed(2)) : 0;
-        manualDummyQty = Math.max(0, parseFloat(singleManRaw) || 0);
-        dummy600Qty = autoDummyQty + manualDummyQty;
-        dummy800Qty = 0;
-      }
+      const blankPanelM2 = Number((volumeCacsQty * CATALOG_SPEC.blankPanelM2PerVolume).toFixed(2));
+      const installTestCommQty = hasVolumeCacs ? Math.round(volumeCacsQty * CATALOG_SPEC.installTestCommPerVolume) : 0;
 
-      const totalDummy600 = dummy600Qty * CATALOG_SPEC.wallDummy600Rate;
-      const totalDummy800 = dummy800Qty * CATALOG_SPEC.wallDummy800Rate;
+      const widthTag = `${formatNumber(cacWidthValue, 2)} RF`;
 
-      const blankPanelQty = (raisedFloorQty * CATALOG_SPEC.blankPanelModuleWidth * CATALOG_SPEC.blankPanelModuleDepth)
-        * CATALOG_SPEC.blankPanelSideFactor;
-      const totalBlankPanel = blankPanelQty * CATALOG_SPEC.blankPanelRate;
-      const totalControlBox = CATALOG_SPEC.controlBoxQty * CATALOG_SPEC.controlBoxRate;
+      const doubleDoorRate = currentRowType === 'single'
+        ? CATALOG_SPEC.doubleDoorRateSingle
+        : CATALOG_SPEC.doubleDoorRateFull;
 
-      const rows8To13Sum =
-        ROW_8_TO_13_FIGURES.row8CablePivotTotal +
-        ROW_8_TO_13_FIGURES.row9CableToMcfaTotal +
-        ROW_8_TO_13_FIGURES.row10CableToCeilingTotal +
-        ROW_8_TO_13_FIGURES.row11TrayConduitTotal +
-        ROW_8_TO_13_FIGURES.row12SupportMaterialTotal +
-        ROW_8_TO_13_FIGURES.row13InstallTestCommTotal;
+      const lines = [
+        { name: 'Double door Containment', qty: CATALOG_SPEC.doubleDoorQty, unit: 'set', rate: doubleDoorRate, total: CATALOG_SPEC.doubleDoorQty * doubleDoorRate },
+        { name: 'Ceiling Fixed Panel', qty: 0, unit: 'unit', rate: CATALOG_SPEC.ceilingFixedRate, total: 0 },
+        { name: 'Ceiling Pivot Panel', qty: volumeCacsQty, unit: 'unit', rate: CATALOG_SPEC.ceilingPivotRate, total: volumeCacsQty * CATALOG_SPEC.ceilingPivotRate },
+        { name: `Containment Structure (${widthTag})`, qty: CATALOG_SPEC.structureQty, unit: 'ls', rate: structureUnitPrice, total: CATALOG_SPEC.structureQty * structureUnitPrice },
+        { name: 'Wall Dummy Panel otomatis (600 x 22.000 mm)', qty: autoDummy600, unit: 'ea', rate: CATALOG_SPEC.wallDummy600Rate, total: autoDummy600 * CATALOG_SPEC.wallDummy600Rate },
+        { name: 'Wall Dummy Panel manual (600 x 22.000 mm)', qty: manualDummy600, unit: 'ea', rate: CATALOG_SPEC.wallDummy600Rate, total: manualDummy600 * CATALOG_SPEC.wallDummy600Rate },
+        { name: 'Wall Dummy Panel otomatis (800 x 22.000 mm)', qty: autoDummy800, unit: 'ea', rate: CATALOG_SPEC.wallDummy800Rate, total: autoDummy800 * CATALOG_SPEC.wallDummy800Rate },
+        { name: 'Wall Dummy Panel manual (800 x 22.000 mm)', qty: manualDummy800, unit: 'ea', rate: CATALOG_SPEC.wallDummy800Rate, total: manualDummy800 * CATALOG_SPEC.wallDummy800Rate },
+        { name: 'Containment Lighting', qty: 0, unit: 'unit', rate: CATALOG_SPEC.containmentLightingRate, total: 0 },
+        { name: 'Blank Panel', qty: blankPanelM2, unit: 'm²', rate: CATALOG_SPEC.blankPanelRate, total: blankPanelM2 * CATALOG_SPEC.blankPanelRate },
+        { name: 'Control Box Roof Pivot Closure', qty: CATALOG_SPEC.controlBoxQty, unit: 'set', rate: CATALOG_SPEC.controlBoxRate, total: CATALOG_SPEC.controlBoxQty * CATALOG_SPEC.controlBoxRate },
+        { name: 'Cable Power for Pivot Ceiling Integrated to Fire Alarm', qty: CATALOG_SPEC.cablePivotQty, unit: 'm', rate: CATALOG_SPEC.cablePivotRate, total: CATALOG_SPEC.cablePivotQty * CATALOG_SPEC.cablePivotRate },
+        { name: 'From the power supply room to the MCFA', qty: CATALOG_SPEC.cableToMcfaQty, unit: 'm', rate: CATALOG_SPEC.cableToMcfaRate, total: CATALOG_SPEC.cableToMcfaQty * CATALOG_SPEC.cableToMcfaRate },
+        { name: 'Dari ruang power supply ke ceiling containment (35.000)', qty: CATALOG_SPEC.cableToPowerRoomQty, unit: 'm', rate: CATALOG_SPEC.cableToPowerRoomRate, total: CATALOG_SPEC.cableToPowerRoomQty * CATALOG_SPEC.cableToPowerRoomRate },
+        { name: 'From the power supply room to the ceiling containment', qty: CATALOG_SPEC.cableToCeilingQty, unit: 'm', rate: CATALOG_SPEC.cableToCeilingRate, total: CATALOG_SPEC.cableToCeilingQty * CATALOG_SPEC.cableToCeilingRate },
+        { name: 'Tray Conduit power cable', qty: CATALOG_SPEC.trayConduitQty, unit: 'm', rate: CATALOG_SPEC.trayConduitRate, total: CATALOG_SPEC.trayConduitQty * CATALOG_SPEC.trayConduitRate },
+        { name: `Support Material (${widthTag})`, qty: CATALOG_SPEC.supportQty, unit: 'ls', rate: supportUnitPrice, total: CATALOG_SPEC.supportQty * supportUnitPrice },
+        { name: 'Installation & Test Comm', qty: installTestCommQty, unit: 'ls', rate: CATALOG_SPEC.installTestCommRate, total: installTestCommQty * CATALOG_SPEC.installTestCommRate }
+      ];
 
-      const grandTotal =
-        totalDoubleDoor +
-        totalCeilingFixed +
-        totalCeilingPivot +
-        totalStructure +
-        totalLighting +
-        totalDummy600 +
-        totalDummy800 +
-        totalBlankPanel +
-        totalControlBox +
-        rows8To13Sum;
+      const grandTotal = lines.reduce((sum, item) => sum + item.total, 0);
 
       return {
         rowType: currentRowType,
         rowTypeLabel: currentRowType === 'full' ? 'Full row' : 'Single row',
-        hasRaisedFloor,
-        hasFull600,
-        hasFull800,
-        hasSingleManual,
+        cacWidthValue,
+        hasVolumeCacs,
         hasAnyInput,
-        autoDummyQty,
+        autoDummy600,
+        autoDummy800,
+        structTarifPerVol,
+        structureUnitPrice,
+        lines,
         grandTotal
       };
     }
 
-    function updateTags(calc) {
-      setTagEl('tag-row-type', !currentRowType);
-      setTagEl('tag-rf-ref', !calc.hasRaisedFloor);
-      setTagEl('tag-full-dummy-600', currentRowType === 'full' && !calc.hasFull600);
-      setTagEl('tag-full-dummy-800', currentRowType === 'full' && !calc.hasFull800);
-      setTagEl('tag-single-manual-dummy', currentRowType === 'single' && !calc.hasSingleManual);
+    function renderAuditTable(calc) {
+      const tbody = document.getElementById('audit-tbody');
+      const widthLabel = document.getElementById('audit-width-label');
+      if (widthLabel) {
+        widthLabel.textContent = `${calc.rowTypeLabel} • Lebar CAC: ${formatNumber(calc.cacWidthValue, 2)} RF`;
+      }
+      if (!tbody) return;
+      if (!calc.hasAnyInput) {
+        tbody.innerHTML = '';
+        return;
+      }
+      tbody.innerHTML = calc.lines.map(item => `
+        <tr>
+          <td class="py-1.5 px-2 font-medium text-slate-800">${escapeHtml(item.name)}</td>
+          <td class="py-1.5 px-2 text-right font-semibold">${formatNumber(item.qty, 2)}</td>
+          <td class="py-1.5 px-2 text-slate-600">${escapeHtml(item.unit)}</td>
+          <td class="py-1.5 px-2 text-right text-slate-600">${formatRupiah(item.rate)}</td>
+          <td class="py-1.5 px-2 text-right font-bold text-slate-900">${formatRupiah(item.total)}</td>
+        </tr>
+      `).join('');
+    }
 
-      const autoEl = document.getElementById('auto-dummy-display');
-      autoEl.innerHTML = calc.hasRaisedFloor
-        ? `${formatNumber(calc.autoDummyQty, 2)} m2`
-        : getEmptyTagHtml('Belum terisi');
+    function updateAutoDummyDisplay(calc) {
+      const singleEl = document.getElementById('auto-dummy-display');
+      if (singleEl) {
+        singleEl.textContent = (calc.rowType === 'single' && calc.hasVolumeCacs)
+          ? `600: ${formatNumber(calc.autoDummy600, 0)} ea | 800: ${formatNumber(calc.autoDummy800, 0)} ea`
+          : '';
+      }
+      const fullEl = document.getElementById('full-auto-dummy-display');
+      if (fullEl) {
+        fullEl.textContent = calc.hasAnyInput ? '0 ea (Input Manual)' : '';
+      }
     }
 
     function addSavedItem() {
       const calc = hitungTotalHargaCac();
       savedItems.push({
         id: 'item-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-        rowTypeLabel: calc.rowTypeLabel,
+        rowTypeLabel: `${calc.rowTypeLabel} (CAC ${formatNumber(calc.cacWidthValue, 2)} RF)`,
         grandTotal: calc.grandTotal
       });
       renderSavedList();
@@ -623,6 +885,7 @@
       const card = document.getElementById('saved-card');
       const list = document.getElementById('saved-list');
       const countEl = document.getElementById('saved-count');
+      if (!card || !list || !countEl) return;
 
       if (savedItems.length === 0) {
         card.classList.add('hidden');
@@ -654,19 +917,26 @@
 
     function recalculate() {
       const calc = hitungTotalHargaCac();
-      updateTags(calc);
+      updateAutoDummyDisplay(calc);
+      renderAuditTable(calc);
 
-      const savedSum = savedItems.reduce((sum, it) => sum + it.grandTotal, 0);
+      const savedSum = savedItems.reduce((sum, it) => sum + (Number.isFinite(it.grandTotal) ? it.grandTotal : 0), 0);
       const finalTotal = savedItems.length > 0 ? savedSum : calc.grandTotal;
 
-      document.getElementById('hero-total-price').textContent = formatRupiah(finalTotal);
+      const heroPriceEl = document.getElementById('hero-total-price');
+      if (heroPriceEl) {
+        heroPriceEl.textContent = formatRupiah(finalTotal);
+      }
+
       const labelEl = document.getElementById('hero-row-label');
-      if (savedItems.length > 0) {
-        labelEl.innerHTML = `${savedItems.length} item tersimpan`;
-      } else if (!calc.hasAnyInput) {
-        labelEl.innerHTML = getEmptyTagHtml('Belum terisi', true);
-      } else {
-        labelEl.textContent = calc.rowTypeLabel;
+      if (labelEl) {
+        if (savedItems.length > 0) {
+          labelEl.textContent = `${savedItems.length} item tersimpan`;
+        } else if (!calc.hasAnyInput) {
+          labelEl.textContent = '';
+        } else {
+          labelEl.textContent = `${calc.rowTypeLabel} • ${formatNumber(calc.cacWidthValue, 2)} RF`;
+        }
       }
     }
 
@@ -674,21 +944,24 @@
       if (!lastCopiedText) return;
       navigator.clipboard.writeText(lastCopiedText).then(() => {
         const btn = document.getElementById('btn-copy');
+        if (!btn) return;
         const orig = btn.textContent;
         btn.textContent = 'Tersalin!';
         setTimeout(() => { btn.textContent = orig; }, 1500);
       });
     }
 
-    ['rf-ref-input', 'full-dummy-600', 'full-dummy-800', 'single-manual-dummy'].forEach((id) => {
+    ['rf-ref-input', 'cac-width-input', 'full-dummy-600', 'full-dummy-800', 'single-manual-dummy', 'single-manual-dummy-800'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) {
         el.addEventListener('input', recalculate);
         el.addEventListener('change', recalculate);
+        el.addEventListener('keyup', recalculate);
       }
     });
 
     renderSpecRincianTable();
+    renderTimelineTable();
     setRowType('full');
   </script>
 </body>
