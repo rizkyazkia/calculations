@@ -49,10 +49,15 @@
   <header class="bg-slate-900 text-white py-5 px-4 sm:px-8 shadow-md">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
-        <h1 class="text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-2">
-          <span class="inline-block w-3 h-3 rounded-sm bg-blue-500"></span>
-          Cost Calculations And Estimates | Tridam Jaya
-        </h1>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-2">
+            <span class="inline-block w-3 h-3 rounded-sm bg-blue-500"></span>
+            Cost Calculations And Estimates | Tridam Jaya
+          </h1>
+          <span id="sheet-status-badge" class="text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+            Memuat Sheets...
+          </span>
+        </div>
         <p class="text-slate-400 text-xs sm:text-sm mt-0.5" id="header-subtitle">
           Hitung dimensi panjang, lebar, luas area, dan rincian biaya per satuan maupun total kebutuhan.
         </p>
@@ -70,7 +75,13 @@
           </button>
         </div>
 
-        <button id="btn-print" onclick="window.print()" class="px-3 py-1.5 text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition">
+        <button type="button" onclick="loadProductsFromSheet(true)"
+          class="px-3 py-1.5 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-sky-300 rounded-lg border border-slate-700 transition">
+          Sinkronkan Sheets
+        </button>
+
+        <button id="btn-print" onclick="window.print()"
+          class="px-3 py-1.5 text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition">
           Cetak Penawaran
         </button>
       </div>
@@ -92,7 +103,7 @@
           <span class="text-xs font-medium px-2 py-0.5 bg-blue-50 text-blue-700 rounded-md" id="badge-unit">Satuan: Panel</span>
         </div>
 
-        <!-- Dropdown Pilih Nama Barang dari Admin -->
+        <!-- Dropdown Pilih Nama Barang dari Katalog -->
         <div>
           <div class="flex items-center justify-between mb-1">
             <label for="item-select" class="block text-xs font-medium text-slate-600">Pilih Nama Barang / Material</label>
@@ -280,7 +291,7 @@
       <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden card-shadow">
         <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
           <div>
-            <span class="text-[11px] uppercase tracking-wider font-semibold text-blue-600 block" id="res-item-name-badge">Raised Floor Steel Cementitious</span>
+            <span class="text-[11px] uppercase tracking-wider font-semibold text-blue-600 block" id="res-item-name-badge">Raised Floor Steel Cementitious (HPL)</span>
             <h3 class="font-semibold text-slate-800 text-sm">Perbandingan Rincian: 1 <span class="unit-label">Panel</span> vs Total</h3>
           </div>
           <button onclick="copySummary()" id="btn-copy" class="no-print text-xs font-medium text-blue-600 hover:text-blue-800 flex items-center gap-1 shrink-0">
@@ -299,7 +310,7 @@
             <tbody class="divide-y divide-slate-100">
               <tr>
                 <td class="px-5 py-3 font-medium text-slate-700">Nama Barang</td>
-                <td class="px-5 py-3 font-semibold text-slate-800" colspan="2" id="tbl-item-name">Raised Floor Steel Cementitious</td>
+                <td class="px-5 py-3 font-semibold text-slate-800" colspan="2" id="tbl-item-name">Raised Floor Steel Cementitious (HPL)</td>
               </tr>
               <tr>
                 <td class="px-5 py-3 font-medium text-slate-700">Panjang</td>
@@ -345,7 +356,7 @@
       <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm card-shadow space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <h3 class="font-semibold text-slate-800 text-sm">Visualisasi Susunan <span id="vis-item-name">Raised Floor</span></h3>
+            <h3 class="font-semibold text-slate-800 text-sm">Visualisasi Susunan <span id="vis-item-name">Raised Floor Steel Cementitious (HPL)</span></h3>
             <p class="text-xs text-slate-500" id="grid-caption">Menampilkan 10 panel (5 kolom × 2 baris)</p>
           </div>
           <span class="text-xs px-2.5 py-1 bg-slate-100 text-slate-600 rounded-md font-medium" id="grid-dim-badge">
@@ -364,11 +375,17 @@
   <!-- ===================================================================== -->
   <section id="page-admin" class="hidden max-w-6xl mx-auto px-4 sm:px-8 py-6 space-y-6">
 
+    <div class="bg-sky-50 border border-sky-200 text-sky-900 px-4 py-3 rounded-xl text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+      <div>
+        <strong>Sumber Data Terhubung:</strong> Daftar harga disinkronkan dari Google Sheets Anda dan disimpan sebagai cache lokal di browser. Untuk edit massal bersama tim, ubah langsung di tab <strong>Produk</strong> pada Google Sheets lalu klik <strong>Sinkronkan Sheets</strong>.
+      </div>
+    </div>
+
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-      <!-- Form Tambah / Edit Barang -->
+      <!-- Form Tambah / Edit Barang (Cache Lokal & Export/Import) -->
       <div class="lg:col-span-4 bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4 h-fit">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-          <h2 class="font-semibold text-slate-800 text-sm uppercase tracking-wider" id="admin-form-title">Tambah Barang Baru</h2>
+          <h2 class="font-semibold text-slate-800 text-sm uppercase tracking-wider" id="admin-form-title">Tambah / Edit Barang (Lokal)</h2>
           <button type="button" id="btn-cancel-edit" onclick="cancelEditProduct()" class="hidden text-xs text-slate-500 hover:text-slate-800">
             Batal Edit
           </button>
@@ -447,9 +464,12 @@
         <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="font-semibold text-slate-800 text-sm uppercase tracking-wider">Master Daftar Harga Barang</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Perubahan langsung tersinkronisasi ke halaman Kalkulator.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Terhubung ke Google Sheets & tersinkronisasi ke Kalkulator.</p>
           </div>
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="loadProductsFromSheet(true)" class="px-2.5 py-1.5 text-xs font-medium bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg border border-blue-200 transition">
+              Ambil dari Sheets
+            </button>
             <button type="button" onclick="exportCatalog()" class="px-2.5 py-1.5 text-xs font-medium bg-white hover:bg-slate-100 text-slate-700 rounded-lg border border-slate-300 transition">
               Export JSON
             </button>
@@ -487,8 +507,9 @@
 
   <script>
     // =========================================================================
-    // DATA MASTER KATALOG BARANG (Tersimpan di LocalStorage)
+    // KONFIGURASI GOOGLE SHEETS WEB APP & LOCAL STORAGE
     // =========================================================================
+    const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycby3Os13ivnwdDBbOsu0oflWzxvrafRwee67bz_93niJKvddIxxkPCyd_JKfzXvHpX8K7A/exec';
     const STORAGE_KEY = 'tridam_jaya_catalog_v1';
 
     const DEFAULT_PRODUCTS = [
@@ -538,7 +559,20 @@
     let currentMode = 'qty'; // 'qty' atau 'room'
     let currentUnit = 'Panel';
 
-    function loadProducts() {
+    function setSheetStatus(text, tone = 'neutral') {
+      const badge = document.getElementById('sheet-status-badge');
+      badge.textContent = text;
+      badge.className = 'text-[11px] font-medium px-2.5 py-0.5 rounded-full border ';
+      if (tone === 'ok') {
+        badge.className += 'bg-emerald-950 text-emerald-300 border-emerald-700';
+      } else if (tone === 'warn') {
+        badge.className += 'bg-amber-950 text-amber-300 border-amber-700';
+      } else {
+        badge.className += 'bg-slate-800 text-slate-300 border-slate-700';
+      }
+    }
+
+    function loadProductsFromCache() {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
@@ -549,7 +583,7 @@
           }
         }
       } catch (e) {
-        console.error('Gagal memuat katalog:', e);
+        console.error('Gagal memuat cache lokal:', e);
       }
       products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
       saveProductsToStorage();
@@ -557,6 +591,43 @@
 
     function saveProductsToStorage() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+    }
+
+    async function loadProductsFromSheet(showAlertOnFail = false) {
+      setSheetStatus('Menyinkronkan Sheets...', 'neutral');
+      try {
+        const response = await fetch(SHEET_API_URL, { cache: 'no-store' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const remoteData = await response.json();
+
+        if (Array.isArray(remoteData) && remoteData.length > 0) {
+          products = remoteData.map((item, idx) => ({
+            id: String(item.id || `prod-${idx + 1}`),
+            name: String(item.name || '').trim(),
+            unit: String(item.unit || 'Panel').trim(),
+            dimUnit: item.dimUnit === 'm' ? 'm' : 'cm',
+            length: Number(item.length) || 60,
+            width: Number(item.width) || 60,
+            price: Number(item.price) || 0,
+            accPrice: Number(item.accPrice) || 0
+          })).filter(item => item.name);
+
+          saveProductsToStorage();
+          renderProductDropdown(true);
+          if (!document.getElementById('page-admin').classList.contains('hidden')) {
+            renderAdminTable();
+          }
+          setSheetStatus('Google Sheets Terhubung', 'ok');
+          return;
+        }
+        throw new Error('Data sheet kosong');
+      } catch (err) {
+        console.warn('Gagal mengambil data dari Google Sheets:', err);
+        setSheetStatus('Mode Cache Lokal', 'warn');
+        if (showAlertOnFail) {
+          alert('Tidak dapat terhubung ke Google Sheets saat ini. Aplikasi tetap memakai data cache lokal.');
+        }
+      }
     }
 
     function formatRupiah(num) {
@@ -593,7 +664,7 @@
         navCalc.classList.remove('bg-blue-600', 'text-white');
         navCalc.classList.add('text-slate-300');
         btnPrint.classList.add('hidden');
-        subtitle.textContent = 'Halaman Admin — Kelola master daftar harga, ukuran standar, dan satuan material.';
+        subtitle.textContent = 'Halaman Admin — Kelola master daftar harga, ukuran standar, dan sinkronisasi Google Sheets.';
         renderAdminTable();
       }
     }
@@ -606,7 +677,7 @@
       tbody.innerHTML = '';
 
       if (products.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400 text-xs">Belum ada barang di daftar harga. Silakan tambahkan melalui form di samping.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-6 text-center text-slate-400 text-xs">Belum ada barang di daftar harga.</td></tr>`;
         return;
       }
 
@@ -682,7 +753,7 @@
       document.getElementById('admin-price').value = item.price;
       document.getElementById('admin-acc-price').value = item.accPrice || 0;
 
-      document.getElementById('admin-form-title').textContent = 'Edit Barang';
+      document.getElementById('admin-form-title').textContent = 'Edit Barang (Lokal)';
       document.getElementById('btn-save-product').textContent = 'Simpan Perubahan';
       document.getElementById('btn-cancel-edit').classList.remove('hidden');
       document.getElementById('admin-name').focus();
@@ -694,7 +765,7 @@
       document.getElementById('admin-length').value = 60;
       document.getElementById('admin-width').value = 60;
       document.getElementById('admin-acc-price').value = 45000;
-      document.getElementById('admin-form-title').textContent = 'Tambah Barang Baru';
+      document.getElementById('admin-form-title').textContent = 'Tambah / Edit Barang (Lokal)';
       document.getElementById('btn-save-product').textContent = 'Simpan ke Daftar Harga';
       document.getElementById('btn-cancel-edit').classList.add('hidden');
     }
@@ -704,7 +775,7 @@
         alert('Minimal harus terdapat 1 barang di dalam daftar harga.');
         return;
       }
-      if (confirm('Hapus barang ini dari daftar harga?')) {
+      if (confirm('Hapus barang ini dari daftar harga lokal?')) {
         products = products.filter(p => p.id !== id);
         saveProductsToStorage();
         renderAdminTable();
@@ -757,7 +828,7 @@
     }
 
     // =========================================================================
-    // LOGIKA HALAMAN KALKULATOR (MENGAMBIL HARGA OTOMATIS DARI KATALOG ADMIN)
+    // LOGIKA HALAMAN KALKULATOR
     // =========================================================================
     function renderProductDropdown(triggerSelect = true) {
       const select = document.getElementById('item-select');
@@ -789,12 +860,10 @@
       const product = getSelectedProduct();
       if (!product) return;
 
-      // Terapkan ukuran default produk
       document.getElementById('panel-length').value = product.length;
       document.getElementById('panel-width').value = product.width;
       document.getElementById('dim-unit').value = product.dimUnit;
 
-      // Terapkan satuan default produk
       const targetBtn = document.querySelector(`.unit-btn[data-unit="${product.unit}"]`);
       if (targetBtn) {
         setActiveUnitButton(product.unit);
@@ -834,7 +903,6 @@
       return currentUnit;
     }
 
-    // Event Listener Tombol Pemilih Satuan
     document.querySelectorAll('.unit-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         setActiveUnitButton(btn.dataset.unit);
@@ -888,7 +956,6 @@
 
     document.getElementById('enable-accessory').addEventListener('change', calculate);
 
-    // Fungsi Utama Kalkulasi
     function calculate() {
       const product = getSelectedProduct();
       if (!product) return;
@@ -898,14 +965,12 @@
       const isSqmMode = currentUnit === 'm²';
       const unitLower = isSqmMode ? 'm²' : unitName.toLowerCase();
 
-      // Update Label UI
       document.getElementById('badge-unit').textContent = `Satuan: ${unitName}`;
       document.querySelectorAll('.unit-label').forEach(el => el.textContent = unitName);
       document.getElementById('res-item-name-badge').textContent = itemName;
       document.getElementById('tbl-item-name').textContent = itemName;
       document.getElementById('vis-item-name').textContent = itemName;
 
-      // 1. Dimensi 1 Keping dalam meter
       const dimUnit = document.getElementById('dim-unit').value;
       document.querySelectorAll('.dim-unit-text').forEach(el => el.textContent = dimUnit);
 
@@ -918,9 +983,6 @@
       const singleWidCm = singleWidM * 100;
       const singleAreaM2 = singleLenM * singleWidM;
 
-      // Ambil Harga dari Data Admin
-      // Jika barang di admin diset per keping (misal Panel/Unit) lalu di kalkulator user memilih m²,
-      // otomatis konversi harga per keping ke harga per m² (dan sebaliknya).
       let effectiveUnitPrice = product.price;
       let effectiveAccPrice = product.accPrice || 0;
 
@@ -936,7 +998,6 @@
         `Harga standar katalog: <span class="font-semibold text-slate-700">${formatRupiah(effectiveUnitPrice)}</span> / ${unitName}`;
       document.getElementById('acc-rate-label').textContent = formatRupiah(effectiveAccPrice);
 
-      // 2. Hitung Jumlah & Dimensi Total
       const useWaste = document.getElementById('enable-waste').checked;
       const wastePct = useWaste ? (parseFloat(document.getElementById('waste-percent').value) || 0) : 0;
 
@@ -996,12 +1057,10 @@
         }
       }
 
-      // Total Dimensi Rangkaian
       const totalLenM = cols * singleLenM;
       const totalWidM = rows * singleWidM;
       const totalAreaM2 = isSqmMode ? finalUnitQty : (finalPieces * singleAreaM2);
 
-      // Aksesori & Biaya
       const useAcc = document.getElementById('enable-accessory').checked;
       const accPrice = useAcc ? effectiveAccPrice : 0;
 
@@ -1010,7 +1069,6 @@
       const totalAccPrice = finalUnitQty * accPrice;
       const totalGrandPrice = totalMatPrice + totalAccPrice;
 
-      // 3. Render ke Kartu Ringkasan
       const formattedTotalQty = isSqmMode
         ? `${Number(finalUnitQty.toFixed(2)).toLocaleString('id-ID')} m²`
         : `${finalUnitQty.toLocaleString('id-ID')} ${unitName}`;
@@ -1031,7 +1089,6 @@
       document.getElementById('res-total-price').textContent = formatRupiah(totalGrandPrice);
       document.getElementById('res-unit-price-note').textContent = `@ ${formatRupiah(singleGrand)} / ${unitLower}`;
 
-      // 4. Render ke Tabel Perbandingan
       document.getElementById('th-single-label').textContent = isSqmMode ? '1 m² (Referensi)' : `1 ${unitName}`;
       document.getElementById('th-total-label').textContent = `Total (${formattedTotalQty})`;
 
@@ -1068,7 +1125,6 @@
       document.getElementById('tbl-single-grand').textContent = formatRupiah(singleGrand);
       document.getElementById('tbl-total-grand').textContent = formatRupiah(totalGrandPrice);
 
-      // 5. Render Visualisasi Grid
       renderVisualGrid(basePieces, cols, rows, itemName, singleLenCm, singleWidCm, totalLenM, totalWidM);
     }
 
@@ -1127,16 +1183,16 @@
       });
     }
 
-    // Pasang Event Listener pada semua input kalkulator
     document.querySelectorAll('#page-calc input, #page-calc select').forEach(el => {
       if (el.id !== 'item-select') {
         el.addEventListener('input', calculate);
       }
     });
 
-    // Inisialisasi Awal
-    loadProducts();
+    // Inisialisasi: muat cache lokal dulu, lalu sinkronkan dari Google Sheets
+    loadProductsFromCache();
     renderProductDropdown(true);
+    loadProductsFromSheet(false);
   </script>
 </body>
 </html>
