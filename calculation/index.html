@@ -54,7 +54,7 @@
           Cost Calculations And Estimates | Tridam Jaya
         </h1>
         <p class="text-slate-400 text-xs sm:text-sm mt-0.5" id="header-subtitle">
-          Hitung dimensi panjang, lebar, luas area, dan rincian biaya per satuan maupun total kebutuhan.
+          Hitung dimensi panjang, lebar, luas area, dan estimasi total biaya kebutuhan.
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2 no-print">
@@ -91,9 +91,6 @@
           <select id="item-select" onchange="onSelectProduct()"
             class="w-full px-3 py-2.5 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold text-slate-800">
           </select>
-          <p class="text-[11px] text-slate-500 mt-1" id="selected-price-info">
-            Harga katalog: <span class="font-semibold text-slate-700">Rp 250.000</span> / Panel
-          </p>
         </div>
 
         <!-- Pemilih Satuan Jumlah Barang -->
@@ -220,7 +217,7 @@
           <div class="flex items-center justify-between">
             <label class="text-xs font-medium text-slate-600 flex items-center gap-1.5">
               <input type="checkbox" id="enable-accessory" class="rounded text-blue-600 focus:ring-blue-500" />
-              Sertakan Pedestal & Stringer (<span id="acc-rate-label">Rp 45.000</span>/<span class="unit-label">Panel</span>)
+              Sertakan Pedestal & Stringer
             </label>
           </div>
         </div>
@@ -253,7 +250,7 @@
         <div class="bg-blue-600 text-white p-4 rounded-xl shadow-sm card-shadow">
           <p class="text-xs text-blue-100 font-medium">Estimasi Total Harga</p>
           <p class="text-lg sm:text-xl font-bold mt-1" id="res-total-price">Rp 2.500.000</p>
-          <p class="text-[11px] text-blue-200 mt-0.5" id="res-unit-price-note">@ Rp 250.000 / panel</p>
+          <p class="text-[11px] text-blue-200 mt-0.5" id="res-total-price-note">Total keseluruhan</p>
         </div>
       </div>
 
@@ -261,7 +258,7 @@
         <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
           <div>
             <span class="text-[11px] uppercase tracking-wider font-semibold text-blue-600 block" id="res-item-name-badge">Raised Floor Steel Cementitious (HPL)</span>
-            <h3 class="font-semibold text-slate-800 text-sm">Perbandingan Rincian: 1 <span class="unit-label">Panel</span> vs Total</h3>
+            <h3 class="font-semibold text-slate-800 text-sm">Rincian Kebutuhan & Total Harga</h3>
           </div>
           <button onclick="copySummary()" id="btn-copy" class="no-print text-xs font-medium text-blue-600 hover:text-blue-800 flex items-center gap-1 shrink-0">
             Salin Ringkasan
@@ -302,18 +299,18 @@
                 <td class="px-5 py-3 font-semibold text-slate-900" id="tbl-total-pieces">10 keping</td>
               </tr>
               <tr>
-                <td class="px-5 py-3 font-medium text-slate-700">Harga Material</td>
-                <td class="px-5 py-3 text-slate-600" id="tbl-single-mat">Rp 250.000</td>
+                <td class="px-5 py-3 font-medium text-slate-700">Total Harga Material</td>
+                <td class="px-5 py-3 text-slate-400">-</td>
                 <td class="px-5 py-3 font-semibold text-slate-900" id="tbl-total-mat">Rp 2.500.000</td>
               </tr>
               <tr id="row-accessory" class="hidden">
-                <td class="px-5 py-3 font-medium text-slate-700">Aksesori (Pedestal & Stringer)</td>
-                <td class="px-5 py-3 text-slate-600" id="tbl-single-acc">Rp 45.000</td>
+                <td class="px-5 py-3 font-medium text-slate-700">Total Aksesori (Pedestal & Stringer)</td>
+                <td class="px-5 py-3 text-slate-400">-</td>
                 <td class="px-5 py-3 font-semibold text-slate-900" id="tbl-total-acc">Rp 450.000</td>
               </tr>
               <tr class="bg-blue-50/40">
                 <td class="px-5 py-3 font-bold text-slate-800">Total Harga Keseluruhan</td>
-                <td class="px-5 py-3 font-semibold text-slate-700" id="tbl-single-grand">Rp 250.000</td>
+                <td class="px-5 py-3 text-slate-400">-</td>
                 <td class="px-5 py-3 font-bold text-blue-700 text-base" id="tbl-total-grand">Rp 2.500.000</td>
               </tr>
             </tbody>
@@ -478,7 +475,6 @@
       } else if (products.length > 0) {
         select.value = products[0].id;
       }
-      updateSelectedPriceInfo();
     }
 
     function getSelectedProduct() {
@@ -533,16 +529,7 @@
       document.getElementById('dim-unit').value = prod.dimUnit || 'cm';
       updateDimUnitLabels();
       setUnitSelection(prod.unit || 'Panel');
-      updateSelectedPriceInfo();
       calculateAll();
-    }
-
-    function updateSelectedPriceInfo() {
-      const prod = getSelectedProduct();
-      if (!prod) return;
-      document.getElementById('selected-price-info').innerHTML =
-        `Harga katalog: <span class="font-semibold text-slate-700">${formatRupiah(prod.price)}</span> / ${prod.unit}`;
-      document.getElementById('acc-rate-label').textContent = formatRupiah(prod.accPrice || 0);
     }
 
     function applyPreset(length, width, dimUnit) {
@@ -635,11 +622,8 @@
       const totalLenCm = totalLenM * 100;
       const totalWidCm = totalWidM * 100;
 
-      const singleMatTotal = unitPrice;
       const totalMatCost = finalQty * unitPrice;
-      const singleAccTotal = enableAcc ? accUnitPrice : 0;
       const totalAccCost = enableAcc ? finalQty * accUnitPrice : 0;
-      const singleGrandTotal = singleMatTotal + singleAccTotal;
       const totalGrandCost = totalMatCost + totalAccCost;
 
       const sqmInfo = document.getElementById('sqm-to-panel-info');
@@ -663,7 +647,9 @@
       document.getElementById('res-total-area').textContent = `${formatNumber(totalAreaM2, 2)} m²`;
       document.getElementById('res-single-area').textContent = `${formatNumber(singleAreaM2, 2)} m² / ${currentUnit.toLowerCase()}`;
       document.getElementById('res-total-price').textContent = formatRupiah(totalGrandCost);
-      document.getElementById('res-unit-price-note').textContent = `@ ${formatRupiah(unitPrice)} / ${currentUnit.toLowerCase()}`;
+      document.getElementById('res-total-price-note').textContent = enableAcc
+        ? 'Material + aksesori'
+        : 'Total keseluruhan';
 
       const itemName = prod ? prod.name : 'Barang';
       document.getElementById('res-item-name-badge').textContent = itemName;
@@ -682,19 +668,16 @@
       document.getElementById('tbl-single-pieces').textContent = `1 keping`;
       document.getElementById('tbl-total-pieces').textContent = `${pieceCount} keping`;
 
-      document.getElementById('tbl-single-mat').textContent = formatRupiah(singleMatTotal);
       document.getElementById('tbl-total-mat').textContent = formatRupiah(totalMatCost);
 
       const rowAcc = document.getElementById('row-accessory');
       if (enableAcc) {
         rowAcc.classList.remove('hidden');
-        document.getElementById('tbl-single-acc').textContent = formatRupiah(singleAccTotal);
         document.getElementById('tbl-total-acc').textContent = formatRupiah(totalAccCost);
       } else {
         rowAcc.classList.add('hidden');
       }
 
-      document.getElementById('tbl-single-grand').textContent = formatRupiah(singleGrandTotal);
       document.getElementById('tbl-total-grand').textContent = formatRupiah(totalGrandCost);
 
       renderVisualGrid(pieceCount, cols, rows, totalLenM, totalWidM);
