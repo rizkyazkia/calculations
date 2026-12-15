@@ -295,7 +295,7 @@
               </tr>
               <tr>
                 <td class="px-5 py-3 font-medium text-slate-700">Jumlah <span class="unit-label">Panel</span></td>
-                <td class="px-5 py-3 text-slate-600" id="tbl-single-pieces">1 Panel</td>
+                <td class="px-5 py-3" id="tbl-single-pieces"></td>
                 <td class="px-5 py-3 font-semibold text-slate-900" id="tbl-total-pieces">10 Panel</td>
               </tr>
               <tr>
@@ -665,7 +665,7 @@
       document.getElementById('tbl-total-wid').textContent = `${formatNumber(totalWidCm, 0)} cm (${formatNumber(totalWidM, 2)} m)`;
       document.getElementById('tbl-single-area').textContent = `${formatNumber(singleAreaM2, 2)} m²`;
       document.getElementById('tbl-total-area').textContent = `${formatNumber(totalAreaM2, 2)} m²`;
-      document.getElementById('tbl-single-pieces').textContent = `1 ${currentUnit}`;
+      document.getElementById('tbl-single-pieces').textContent = '';
       document.getElementById('tbl-total-pieces').textContent = `${pieceCount} ${currentUnit}`;
 
       document.getElementById('tbl-single-mat').textContent = '';
@@ -687,7 +687,7 @@
 
       lastSummaryText = [
         `Estimasi: ${itemName}`,
-        `Kebutuhan: ${qtyDisplay} (${pieceCount} ${currentUnit})`,
+        `Kebutuhan: ${qtyDisplay}`,
         `Dimensi Rangkaian: ${formatNumber(totalLenM, 2)} x ${formatNumber(totalWidM, 2)} m`,
         `Luas Area: ${formatNumber(totalAreaM2, 2)} m²`,
         `Estimasi Total Harga: ${formatRupiah(totalGrandCost)}`
