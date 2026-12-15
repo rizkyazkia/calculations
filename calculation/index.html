@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cost Calculations And Estimates</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .panel-grid {
+      display: grid;
+      gap: 4px;
+      background-color: #e2e8f0;
+      padding: 8px;
+      border-radius: 8px;
+      border: 2px solid #cbd5e1;
+      max-height: 280px;
+      overflow: auto;
+    }
+    .panel-tile {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      border: 1px solid #1d4ed8;
+      border-radius: 3px;
+      min-height: 24px;
+      min-width: 24px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .panel-tile:hover {
+      background: #1e40af;
+      transform: scale(0.96);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background-color: #ffffff; }
+      .card-shadow { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Header -->
+  <header class="bg-slate-900 text-white py-5 px-4 sm:px-8 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-2">
+          <span class="inline-block w-3 h-3 rounded-sm bg-blue-500"></span>
+          Cost Calculations And Estimates  |  Tridam Jaya
+        </h1>
+        <p class="text-slate-400 text-xs sm:text-sm mt-0.5">
+          Hitung dimensi panjang, lebar, luas area, dan rincian biaya per satuan maupun total kebutuhan.
+        </p>
+      </div>
+      <div class="flex items-center gap-2 no-print">
+        <button onclick="resetForm()" class="px-3 py-1.5 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg border border-slate-700 transition">
+          Reset Default
+        </button>
+        <button onclick="window.print()" class="px-3 py-1.5 text-xs font-medium bg-blue-600 hover:bg-blue-500 text-white rounded-lg transition">
+          Cetak Penawaran
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Kolom Kiri: Form Input -->
+    <section class="lg:col-span-5 space-y-5 no-print">
+
+      <!-- Card 1: Satuan Barang & Spesifikasi 1 Item -->
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h2 class="font-semibold text-slate-800 text-sm uppercase tracking-wider">1. Spesifikasi 1 Satuan Barang</h2>
+          <span class="text-xs font-medium px-2 py-0.5 bg-blue-50 text-blue-700 rounded-md" id="badge-unit">Satuan: Panel</span>
+        </div>
+
+        <!-- Pemilih Satuan Jumlah Barang -->
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1.5">Satuan Jumlah Barang</label>
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5" id="unit-selector">
+            <button type="button" data-unit="Panel" class="unit-btn active px-2 py-1.5 text-xs font-medium rounded-lg border border-blue-600 bg-blue-600 text-white transition">Panel</button>
+            <button type="button" data-unit="Unit" class="unit-btn px-2 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">Unit</button>
+            <button type="button" data-unit="Pcs" class="unit-btn px-2 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">Pcs</button>
+            <button type="button" data-unit="Lembar" class="unit-btn px-2 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">Lembar</button>
+            <button type="button" data-unit="Set" class="unit-btn px-2 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">Set</button>
+            <button type="button" data-unit="Kustom" class="unit-btn px-2 py-1.5 text-xs font-medium rounded-lg border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 transition">Kustom</button>
+          </div>
+          <!-- Input Satuan Kustom (Muncul jika "Kustom" dipilih) -->
+          <div id="custom-unit-wrapper" class="hidden mt-2">
+            <input type="text" id="custom-unit-input" placeholder="Ketik nama satuan (misal: Dus, Box, Modul)..."
+              class="w-full px-3 py-1.5 text-sm border border-blue-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <!-- Preset Ukuran Standar -->
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1.5">Preset Ukuran Standar</label>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="applyPreset(60, 60, 'cm')" class="px-2.5 py-1 text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 rounded-md border border-slate-200 transition">
+              60 × 60 cm (Standar)
+            </button>
+            <button type="button" onclick="applyPreset(50, 50, 'cm')" class="px-2.5 py-1 text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 rounded-md border border-slate-200 transition">
+              50 × 50 cm
+            </button>
+            <button type="button" onclick="applyPreset(60, 120, 'cm')" class="px-2.5 py-1 text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 rounded-md border border-slate-200 transition">
+              60 × 120 cm
+            </button>
+          </div>
+        </div>
+
+        <!-- Satuan Dimensi & Input Panjang Lebar -->
+        <div class="grid grid-cols-12 gap-3">
+          <div class="col-span-4">
+            <label class="block text-xs font-medium text-slate-600 mb-1">Panjang (<span class="dim-unit-text">cm</span>)</label>
+            <input type="number" id="panel-length" value="60" min="1" step="any"
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium" />
+          </div>
+          <div class="col-span-4">
+            <label class="block text-xs font-medium text-slate-600 mb-1">Lebar (<span class="dim-unit-text">cm</span>)</label>
+            <input type="number" id="panel-width" value="60" min="1" step="any"
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium" />
+          </div>
+          <div class="col-span-4">
+            <label class="block text-xs font-medium text-slate-600 mb-1">Satuan Ukuran</label>
+            <select id="dim-unit" class="w-full px-2.5 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="cm" selected>cm</option>
+              <option value="m">meter (m)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Harga Per 1 Satuan -->
+        <div>
+          <label class="block text-xs font-medium text-slate-600 mb-1">
+            Harga per 1 <span class="unit-label font-semibold text-slate-800">Panel</span> (Rp)
+          </label>
+          <div class="relative">
+            <span class="absolute left-3 top-2 text-sm text-slate-400 font-medium">Rp</span>
+            <input type="number" id="unit-price" value="250000" min="0" step="1000"
+              class="w-full pl-9 pr-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold text-slate-800" />
+          </div>
+          <p class="text-[11px] text-slate-500 mt-1">
+            Estimasi harga per m²: <span id="price-per-sqm" class="font-semibold text-slate-700">Rp 694.444</span> / m²
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2: Mode Perhitungan & Jumlah -->
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+        <h2 class="font-semibold text-slate-800 text-sm uppercase tracking-wider border-b border-slate-100 pb-3">2. Jumlah Kebutuhan</h2>
+
+        <!-- Tabs Mode -->
+        <div class="grid grid-cols-2 gap-2 bg-slate-100 p-1 rounded-lg">
+          <button type="button" id="tab-qty" onclick="switchMode('qty')"
+            class="py-1.5 text-xs font-semibold rounded-md bg-white text-blue-600 shadow-sm transition">
+            Berdasarkan Jumlah <span class="unit-label">Panel</span>
+          </button>
+          <button type="button" id="tab-room" onclick="switchMode('room')"
+            class="py-1.5 text-xs font-semibold rounded-md text-slate-600 hover:text-slate-900 transition">
+            Berdasarkan Luas Ruangan
+          </button>
+        </div>
+
+        <!-- Mode A: Input Jumlah -->
+        <div id="mode-qty-panel" class="space-y-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">
+              Masukkan Jumlah <span class="unit-label font-semibold text-slate-800">Panel</span>
+            </label>
+            <div class="flex items-center gap-2">
+              <input type="number" id="total-qty" value="10" min="1" step="1"
+                class="w-full px-3 py-2 text-base border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-bold text-blue-700" />
+              <span class="unit-label text-sm font-medium text-slate-600 bg-slate-100 px-3 py-2 rounded-lg border border-slate-200">Panel</span>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-600 mb-1">Pola Susunan (Jumlah Baris)</label>
+            <div class="flex items-center gap-3">
+              <input type="number" id="grid-rows" value="2" min="1" max="50"
+                class="w-24 px-3 py-1.5 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <span class="text-xs text-slate-500">baris (otomatis menghitung panjang × lebar rangkaian)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode B: Input Luas Ruangan -->
+        <div id="mode-room-panel" class="hidden space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Panjang Ruangan (m)</label>
+              <input type="number" id="room-length" value="3.6" min="0.1" step="0.1"
+                class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-600 mb-1">Lebar Ruangan (m)</label>
+              <input type="number" id="room-width" value="2.4" min="0.1" step="0.1"
+                class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Opsi Tambahan -->
+        <div class="pt-2 border-t border-slate-100 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-medium text-slate-600 flex items-center gap-1.5">
+              <input type="checkbox" id="enable-waste" class="rounded text-blue-600 focus:ring-blue-500" />
+              Cadangan Potongan / Waste (%)
+            </label>
+            <input type="number" id="waste-percent" value="5" min="0" max="50" disabled
+              class="w-20 px-2 py-1 text-xs border border-slate-300 rounded-md bg-slate-50 text-right" />
+          </div>
+
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-medium text-slate-600 flex items-center gap-1.5">
+              <input type="checkbox" id="enable-accessory" class="rounded text-blue-600 focus:ring-blue-500" />
+              Biaya Pedestal & Stringer / <span class="unit-label">Panel</span>
+            </label>
+            <input type="number" id="accessory-price" value="45000" min="0" step="5000" disabled
+              class="w-28 px-2 py-1 text-xs border border-slate-300 rounded-md bg-slate-50 text-right" />
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Kolom Kanan: Hasil Perhitungan & Visualisasi -->
+    <section class="lg:col-span-7 space-y-5">
+
+      <!-- Ringkasan Utama (4 Kartu) -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm card-shadow">
+          <p class="text-xs text-slate-500 font-medium">Total Kebutuhan</p>
+          <p class="text-xl font-bold text-slate-900 mt-1" id="res-total-qty">10 Panel</p>
+          <p class="text-[11px] text-slate-400 mt-0.5" id="res-qty-note">Tanpa cadangan</p>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm card-shadow">
+          <p class="text-xs text-slate-500 font-medium">Dimensi Rangkaian</p>
+          <p class="text-lg font-bold text-blue-600 mt-1" id="res-total-dim">3.00 × 1.20 m</p>
+          <p class="text-[11px] text-slate-400 mt-0.5" id="res-dim-cm">300 × 120 cm</p>
+        </div>
+
+        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm card-shadow">
+          <p class="text-xs text-slate-500 font-medium">Total Luas Area</p>
+          <p class="text-xl font-bold text-slate-900 mt-1" id="res-total-area">3.60 m²</p>
+          <p class="text-[11px] text-slate-400 mt-0.5" id="res-single-area">0.36 m² / panel</p>
+        </div>
+
+        <div class="bg-blue-600 text-white p-4 rounded-xl shadow-sm card-shadow">
+          <p class="text-xs text-blue-100 font-medium">Estimasi Total Harga</p>
+          <p class="text-lg sm:text-xl font-bold mt-1" id="res-total-price">Rp 2.500.000</p>
+          <p class="text-[11px] text-blue-200 mt-0.5" id="res-unit-price-note">@ Rp 250.000 / panel</p>
+        </div>
+      </div>
+
+      <!-- Tabel Perbandingan: 1 Satuan vs Total Kebutuhan -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden card-shadow">
+        <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="font-semibold text-slate-800 text-sm">Perbandingan Rincian: 1 <span class="unit-label">Panel</span> vs Total</h3>
+          <button onclick="copySummary()" id="btn-copy" class="no-print text-xs font-medium text-blue-600 hover:text-blue-800 flex items-center gap-1">
+            Salin Ringkasan
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs text-slate-500 uppercase bg-slate-50/50 border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3">Parameter</th>
+                <th class="px-5 py-3">1 <span class="unit-label">Panel</span></th>
+                <th class="px-5 py-3 font-bold text-blue-700" id="th-total-label">Total (10 Panel)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="px-5 py-3 font-medium text-slate-700">Panjang</td>
+                <td class="px-5 py-3 text-slate-600" id="tbl-single-len">60 cm (0.60 m)</td>
+                <td class="px-5 py-3 font-semibold text-slate-900" id="tbl-total-len">300 cm (3.00 m)</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-medium text-slate-700">Lebar</td>
+                <td class="px-5 py-3 text-slate-600" id="tbl-single-wid">60 cm (0.60 m)</td>
+                <td class="px-5 py-3 font-semibold text-slate-900" id="tbl-total-wid">120 cm (1.20 m)</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-medium text-slate-700">Luas Area</td>
+                <td class="px-5 py-3 text-slate-600" id="tbl-single-area">0.36 m²</td>
+                <td class="px-5 py-3 font-semibold text-slate-900" id="tbl-total-area">3.60 m²</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3 font-medium text-slate-700">Harga Material</td>
+                <td class="px-5 py-3 text-slate-600" id="tbl-single-mat">Rp 250.000</td>
+                <td class="px-5 py-3 font-semibold text-slate-900" id="tbl-total-mat">Rp 2.500.000</td>
+              </tr>
+              <tr id="row-accessory" class="hidden">
+                <td class="px-5 py-3 font-medium text-slate-700">Aksesori (Pedestal & Stringer)</td>
+                <td class="px-5 py-3 text-slate-600" id="tbl-single-acc">Rp 45.000</td>
+                <td class="px-5 py-3 font-semibold text-slate-900" id="tbl-total-acc">Rp 450.000</td>
+              </tr>
+              <tr class="bg-blue-50/40">
+                <td class="px-5 py-3 font-bold text-slate-800">Total Harga Keseluruhan</td>
+                <td class="px-5 py-3 font-semibold text-slate-700" id="tbl-single-grand">Rp 250.000</td>
+                <td class="px-5 py-3 font-bold text-blue-700 text-base" id="tbl-total-grand">Rp 2.500.000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Visualisasi Susunan Grid -->
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm card-shadow space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-semibold text-slate-800 text-sm">Visualisasi Susunan <span class="unit-label">Panel</span></h3>
+            <p class="text-xs text-slate-500" id="grid-caption">Menampilkan 10 panel (5 kolom × 2 baris)</p>
+          </div>
+          <span class="text-xs px-2.5 py-1 bg-slate-100 text-slate-600 rounded-md font-medium" id="grid-dim-badge">
+            3.00 m × 1.20 m
+          </span>
+        </div>
+
+        <div id="visual-grid" class="panel-grid"></div>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    // State Aplikasi
+    let currentMode = 'qty'; // 'qty' atau 'room'
+    let currentUnit = 'Panel';
+
+    // Format Rupiah
+    function formatRupiah(num) {
+      return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+    }
+
+    // Ambil nama satuan aktif
+    function getActiveUnit() {
+      if (currentUnit === 'Kustom') {
+        const val = document.getElementById('custom-unit-input').value.trim();
+        return val || 'Satuan';
+      }
+      return currentUnit;
+    }
+
+    // Update semua teks satuan di halaman
+    function updateUnitLabels() {
+      const unitName = getActiveUnit();
+      document.getElementById('badge-unit').textContent = `Satuan: ${unitName}`;
+      document.querySelectorAll('.unit-label').forEach(el => {
+        el.textContent = unitName;
+      });
+    }
+
+    // Event Listener Tombol Pemilih Satuan
+    document.querySelectorAll('.unit-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.unit-btn').forEach(b => {
+          b.classList.remove('active', 'bg-blue-600', 'text-white', 'border-blue-600');
+          b.classList.add('bg-slate-50', 'text-slate-700', 'border-slate-200');
+        });
+        btn.classList.add('active', 'bg-blue-600', 'text-white', 'border-blue-600');
+        btn.classList.remove('bg-slate-50', 'text-slate-700', 'border-slate-200');
+
+        currentUnit = btn.dataset.unit;
+        const customWrapper = document.getElementById('custom-unit-wrapper');
+        if (currentUnit === 'Kustom') {
+          customWrapper.classList.remove('hidden');
+          document.getElementById('custom-unit-input').focus();
+        } else {
+          customWrapper.classList.add('hidden');
+        }
+        calculate();
+      });
+    });
+
+    document.getElementById('custom-unit-input').addEventListener('input', calculate);
+
+    // Preset Ukuran
+    function applyPreset(len, wid, unit) {
+      document.getElementById('panel-length').value = len;
+      document.getElementById('panel-width').value = wid;
+      document.getElementById('dim-unit').value = unit;
+      calculate();
+    }
+
+    // Switch Mode Perhitungan
+    function switchMode(mode) {
+      currentMode = mode;
+      const tabQty = document.getElementById('tab-qty');
+      const tabRoom = document.getElementById('tab-room');
+      const panelQty = document.getElementById('mode-qty-panel');
+      const panelRoom = document.getElementById('mode-room-panel');
+
+      if (mode === 'qty') {
+        tabQty.classList.add('bg-white', 'text-blue-600', 'shadow-sm');
+        tabQty.classList.remove('text-slate-600');
+        tabRoom.classList.remove('bg-white', 'text-blue-600', 'shadow-sm');
+        tabRoom.classList.add('text-slate-600');
+        panelQty.classList.remove('hidden');
+        panelRoom.classList.add('hidden');
+      } else {
+        tabRoom.classList.add('bg-white', 'text-blue-600', 'shadow-sm');
+        tabRoom.classList.remove('text-slate-600');
+        tabQty.classList.remove('bg-white', 'text-blue-600', 'shadow-sm');
+        tabQty.classList.add('text-slate-600');
+        panelRoom.classList.remove('hidden');
+        panelQty.classList.add('hidden');
+      }
+      calculate();
+    }
+
+    // Toggle Checkbox Opsi Tambahan
+    document.getElementById('enable-waste').addEventListener('change', (e) => {
+      const inp = document.getElementById('waste-percent');
+      inp.disabled = !e.target.checked;
+      inp.classList.toggle('bg-slate-50', !e.target.checked);
+      calculate();
+    });
+
+    document.getElementById('enable-accessory').addEventListener('change', (e) => {
+      const inp = document.getElementById('accessory-price');
+      inp.disabled = !e.target.checked;
+      inp.classList.toggle('bg-slate-50', !e.target.checked);
+      calculate();
+    });
+
+    // Fungsi Utama Kalkulasi
+    function calculate() {
+      updateUnitLabels();
+      const unitName = getActiveUnit();
+      const unitLower = unitName.toLowerCase();
+
+      // 1. Dimensi 1 Satuan dalam meter
+      const dimUnit = document.getElementById('dim-unit').value;
+      document.querySelectorAll('.dim-unit-text').forEach(el => el.textContent = dimUnit);
+
+      let rawLen = parseFloat(document.getElementById('panel-length').value) || 0;
+      let rawWid = parseFloat(document.getElementById('panel-width').value) || 0;
+
+      const singleLenM = dimUnit === 'cm' ? rawLen / 100 : rawLen;
+      const singleWidM = dimUnit === 'cm' ? rawWid / 100 : rawWid;
+      const singleLenCm = singleLenM * 100;
+      const singleWidCm = singleWidM * 100;
+      const singleAreaM2 = singleLenM * singleWidM;
+
+      // Harga per 1 satuan
+      const unitPrice = parseFloat(document.getElementById('unit-price').value) || 0;
+      const pricePerSqm = singleAreaM2 > 0 ? unitPrice / singleAreaM2 : 0;
+      document.getElementById('price-per-sqm').textContent = formatRupiah(pricePerSqm);
+
+      // 2. Hitung Jumlah & Dimensi Total
+      let baseQty = 1;
+      let cols = 1;
+      let rows = 1;
+
+      if (currentMode === 'qty') {
+        baseQty = Math.max(1, Math.floor(parseFloat(document.getElementById('total-qty').value) || 1));
+        rows = Math.max(1, Math.min(baseQty, Math.floor(parseFloat(document.getElementById('grid-rows').value) || 1)));
+        cols = Math.ceil(baseQty / rows);
+      } else {
+        const roomLen = parseFloat(document.getElementById('room-length').value) || 0;
+        const roomWid = parseFloat(document.getElementById('room-width').value) || 0;
+        cols = singleLenM > 0 ? Math.ceil(roomLen / singleLenM) : 1;
+        rows = singleWidM > 0 ? Math.ceil(roomWid / singleWidM) : 1;
+        baseQty = Math.max(1, cols * rows);
+      }
+
+      // Waste / Cadangan
+      const useWaste = document.getElementById('enable-waste').checked;
+      const wastePct = useWaste ? (parseFloat(document.getElementById('waste-percent').value) || 0) : 0;
+      const extraQty = Math.ceil(baseQty * (wastePct / 100));
+      const finalQty = baseQty + extraQty;
+
+      // Total Dimensi Rangkaian
+      const totalLenM = cols * singleLenM;
+      const totalWidM = rows * singleWidM;
+      const totalAreaM2 = finalQty * singleAreaM2;
+
+      // Aksesori
+      const useAcc = document.getElementById('enable-accessory').checked;
+      const accPrice = useAcc ? (parseFloat(document.getElementById('accessory-price').value) || 0) : 0;
+
+      const singleGrand = unitPrice + accPrice;
+      const totalMatPrice = finalQty * unitPrice;
+      const totalAccPrice = finalQty * accPrice;
+      const totalGrandPrice = totalMatPrice + totalAccPrice;
+
+      // 3. Render ke Kartu Ringkasan
+      document.getElementById('res-total-qty').textContent = `${finalQty.toLocaleString('id-ID')} ${unitName}`;
+      document.getElementById('res-qty-note').textContent = useWaste
+        ? `Termasuk +${extraQty} ${unitLower} cadangan (${wastePct}%)`
+        : 'Tanpa cadangan waste';
+
+      document.getElementById('res-total-dim').textContent = `${totalLenM.toFixed(2)} × ${totalWidM.toFixed(2)} m`;
+      document.getElementById('res-dim-cm').textContent = `${Math.round(totalLenM * 100)} × ${Math.round(totalWidM * 100)} cm`;
+
+      document.getElementById('res-total-area').textContent = `${totalAreaM2.toFixed(2)} m²`;
+      document.getElementById('res-single-area').textContent = `${singleAreaM2.toFixed(2)} m² / ${unitLower}`;
+
+      document.getElementById('res-total-price').textContent = formatRupiah(totalGrandPrice);
+      document.getElementById('res-unit-price-note').textContent = `@ ${formatRupiah(singleGrand)} / ${unitLower}`;
+
+      // 4. Render ke Tabel Perbandingan
+      document.getElementById('th-total-label').textContent = `Total (${finalQty} ${unitName})`;
+      document.getElementById('tbl-single-len').textContent = `${Math.round(singleLenCm)} cm (${singleLenM.toFixed(2)} m)`;
+      document.getElementById('tbl-total-len').textContent = `${Math.round(totalLenM * 100)} cm (${totalLenM.toFixed(2)} m)`;
+
+      document.getElementById('tbl-single-wid').textContent = `${Math.round(singleWidCm)} cm (${singleWidM.toFixed(2)} m)`;
+      document.getElementById('tbl-total-wid').textContent = `${Math.round(totalWidM * 100)} cm (${totalWidM.toFixed(2)} m)`;
+
+      document.getElementById('tbl-single-area').textContent = `${singleAreaM2.toFixed(2)} m²`;
+      document.getElementById('tbl-total-area').textContent = `${totalAreaM2.toFixed(2)} m²`;
+
+      document.getElementById('tbl-single-mat').textContent = formatRupiah(unitPrice);
+      document.getElementById('tbl-total-mat').textContent = formatRupiah(totalMatPrice);
+
+      const rowAcc = document.getElementById('row-accessory');
+      if (useAcc) {
+        rowAcc.classList.remove('hidden');
+        document.getElementById('tbl-single-acc').textContent = formatRupiah(accPrice);
+        document.getElementById('tbl-total-acc').textContent = formatRupiah(totalAccPrice);
+      } else {
+        rowAcc.classList.add('hidden');
+      }
+
+      document.getElementById('tbl-single-grand').textContent = formatRupiah(singleGrand);
+      document.getElementById('tbl-total-grand').textContent = formatRupiah(totalGrandPrice);
+
+      // 5. Render Visualisasi Grid
+      renderVisualGrid(baseQty, cols, rows, unitName, singleLenCm, singleWidCm, totalLenM, totalWidM);
+    }
+
+    function renderVisualGrid(qty, cols, rows, unitName, sLen, sWid, tLen, tWid) {
+      const grid = document.getElementById('visual-grid');
+      const maxRender = 200; // Batasi DOM agar tetap ringan jika input ribuan
+      const renderCount = Math.min(qty, maxRender);
+
+      grid.style.gridTemplateColumns = `repeat(${Math.min(cols, 25)}, minmax(24px, 1fr))`;
+      grid.innerHTML = '';
+
+      for (let i = 1; i <= renderCount; i++) {
+        const tile = document.createElement('div');
+        tile.className = 'panel-tile flex items-center justify-center text-[10px] font-medium text-white/90 select-none';
+        tile.title = `${unitName} #${i} (${Math.round(sLen)}×${Math.round(sWid)} cm)`;
+        if (renderCount <= 60) {
+          tile.textContent = i;
+        }
+        grid.appendChild(tile);
+      }
+
+      document.getElementById('grid-caption').textContent =
+        qty > maxRender
+          ? `Menampilkan ${maxRender} dari ${qty} ${unitName.toLowerCase()} (${cols} kolom × ${rows} baris)`
+          : `Susunan ${qty} ${unitName.toLowerCase()} (${cols} kolom × ${rows} baris)`;
+
+      document.getElementById('grid-dim-badge').textContent = `${tLen.toFixed(2)} m × ${tWid.toFixed(2)} m`;
+    }
+
+    // Salin Ringkasan ke Clipboard
+    function copySummary() {
+      const unitName = getActiveUnit();
+      const totalQty = document.getElementById('res-total-qty').textContent;
+      const singleDim = document.getElementById('tbl-single-len').textContent.split(' ')[0] + '×' + document.getElementById('tbl-single-wid').textContent;
+      const totalDim = document.getElementById('res-total-dim').textContent;
+      const totalArea = document.getElementById('res-total-area').textContent;
+      const unitPrice = document.getElementById('tbl-single-grand').textContent;
+      const totalPrice = document.getElementById('res-total-price').textContent;
+
+      const text = [
+        `*ESTIMASI KEBUTUHAN RAISED FLOOR*`,
+        `• Ukuran 1 ${unitName}: ${singleDim}`,
+        `• Harga 1 ${unitName}: ${unitPrice}`,
+        `• Jumlah Kebutuhan: ${totalQty}`,
+        `• Total Dimensi Rangkaian: ${totalDim}`,
+        `• Total Luas Area: ${totalArea}`,
+        `• *Total Estimasi Harga: ${totalPrice}*`
+      ].join('\n');
+
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('btn-copy');
+        const orig = btn.textContent;
+        btn.textContent = 'Tersalin!';
+        setTimeout(() => btn.textContent = orig, 2000);
+      });
+    }
+
+    // Reset Form ke Default
+    function resetForm() {
+      document.getElementById('panel-length').value = 60;
+      document.getElementById('panel-width').value = 60;
+      document.getElementById('dim-unit').value = 'cm';
+      document.getElementById('unit-price').value = 250000;
+      document.getElementById('total-qty').value = 10;
+      document.getElementById('grid-rows').value = 2;
+      document.getElementById('enable-waste').checked = false;
+      document.getElementById('waste-percent').disabled = true;
+      document.getElementById('enable-accessory').checked = false;
+      document.getElementById('accessory-price').disabled = true;
+      document.querySelector('.unit-btn[data-unit="Panel"]').click();
+      switchMode('qty');
+    }
+
+    // Pasang Event Listener pada semua input
+    document.querySelectorAll('input, select').forEach(el => {
+      el.addEventListener('input', calculate);
+    });
+
+    // Jalankan kalkulasi awal saat halaman dimuat
+    calculate();
+  </script>
+</body>
+</html>
