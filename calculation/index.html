@@ -77,6 +77,13 @@
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2 no-print">
+        <span id="autosave-status" class="text-[11px] font-medium text-emerald-300 bg-emerald-950/70 border border-emerald-700/60 px-2.5 py-1 rounded-lg">
+          Riwayat otomatis tersimpan
+        </span>
+        <button id="btn-reset-all" type="button" onclick="resetAllInputs()"
+          class="px-3 py-1.5 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 rounded-lg transition">
+          Reset Form
+        </button>
         <button id="btn-print" onclick="window.print()"
           class="px-3 py-1.5 text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg transition">
           Cetak Penawaran
@@ -580,12 +587,100 @@
       if (box) box.classList.toggle('hidden');
     }
 
+    const STORAGE_KEY = 'tridam_cac_history_v1';
+    const INPUT_IDS = ['rf-ref-input', 'cac-width-input', 'full-dummy-600', 'full-dummy-800', 'single-manual-dummy', 'single-manual-dummy-800'];
+
+    function flashAutosaveStatus(msg = 'Tersimpan otomatis') {
+      const el = document.getElementById('autosave-status');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('text-emerald-300');
+      el.classList.add('text-amber-200');
+      clearTimeout(flashAutosaveStatus._t);
+      flashAutosaveStatus._t = setTimeout(() => {
+        el.textContent = 'Riwayat otomatis tersimpan';
+        el.classList.remove('text-amber-200');
+        el.classList.add('text-emerald-300');
+      }, 1200);
+    }
+
+    function saveStateToStorage() {
+      try {
+        const inputs = {};
+        INPUT_IDS.forEach((id) => {
+          const el = document.getElementById(id);
+          inputs[id] = el ? el.value : '';
+        });
+        const payload = {
+          currentRowType,
+          inputs,
+          savedItems,
+          timelineState
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        flashAutosaveStatus();
+      } catch (e) {
+        // Abaikan error kuota/privasi storage
+      }
+    }
+
+    function loadStateFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        if (!data || typeof data !== 'object') return;
+
+        if (data.currentRowType === 'single' || data.currentRowType === 'full') {
+          currentRowType = data.currentRowType;
+        }
+
+        if (data.inputs && typeof data.inputs === 'object') {
+          INPUT_IDS.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el && Object.prototype.hasOwnProperty.call(data.inputs, id)) {
+              el.value = data.inputs[id] ?? '';
+            }
+          });
+        }
+
+        if (Array.isArray(data.savedItems)) {
+          savedItems = data.savedItems.filter(it => it && typeof it === 'object');
+        }
+
+        if (Array.isArray(data.timelineState) && data.timelineState.length > 0) {
+          timelineState = DEFAULT_TIMELINE_ROWS.map((defRow, idx) => {
+            const savedRow = data.timelineState[idx];
+            if (savedRow && Array.isArray(savedRow.weeks) && savedRow.weeks.length === 7) {
+              return {
+                no: defRow.no,
+                scope: savedRow.scope || defRow.scope,
+                weeks: savedRow.weeks.map(w => TIMELINE_CYCLE.includes(w) ? w : null)
+              };
+            }
+            return { ...defRow, weeks: [...defRow.weeks] };
+          });
+        }
+      } catch (e) {
+        // Abaikan error parse JSON
+      }
+    }
+
     function resetAllInputs() {
-      ['rf-ref-input', 'cac-width-input', 'full-dummy-600', 'full-dummy-800', 'single-manual-dummy', 'single-manual-dummy-800'].forEach((id) => {
+      INPUT_IDS.forEach((id) => {
         const el = document.getElementById(id);
         if (el) el.value = '';
       });
-      recalculate();
+      savedItems = [];
+      currentRowType = 'full';
+      timelineState = DEFAULT_TIMELINE_ROWS.map(r => ({ ...r, weeks: [...r.weeks] }));
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      renderSavedList();
+      renderTimelineTable();
+      setRowType('full');
+      flashAutosaveStatus('Form & riwayat direset');
     }
 
     function toggleTimelineWeek(rowIdx, weekIdx) {
@@ -594,11 +689,13 @@
       const nextIdx = (TIMELINE_CYCLE.indexOf(cur) + 1) % TIMELINE_CYCLE.length;
       timelineState[rowIdx].weeks[weekIdx] = TIMELINE_CYCLE[nextIdx];
       renderTimelineTable();
+      saveStateToStorage();
     }
 
     function resetTimelineDefault() {
       timelineState = DEFAULT_TIMELINE_ROWS.map(r => ({ ...r, weeks: [...r.weeks] }));
       renderTimelineTable();
+      saveStateToStorage();
     }
 
     function renderTimelineCellContent(status) {
@@ -725,6 +822,7 @@
       }
 
       recalculate();
+      saveStateToStorage();
     }
 
     function hitungTotalHargaCac() {
@@ -860,18 +958,21 @@
       });
       renderSavedList();
       recalculate();
+      saveStateToStorage();
     }
 
     function removeSavedItem(id) {
       savedItems = savedItems.filter(it => it.id !== id);
       renderSavedList();
       recalculate();
+      saveStateToStorage();
     }
 
     function clearSavedItems() {
       savedItems = [];
       renderSavedList();
       recalculate();
+      saveStateToStorage();
     }
 
     function renderSavedList() {
@@ -944,18 +1045,24 @@
       });
     }
 
-    ['rf-ref-input', 'cac-width-input', 'full-dummy-600', 'full-dummy-800', 'single-manual-dummy', 'single-manual-dummy-800'].forEach((id) => {
+    INPUT_IDS.forEach((id) => {
       const el = document.getElementById(id);
       if (el) {
-        el.addEventListener('input', recalculate);
-        el.addEventListener('change', recalculate);
-        el.addEventListener('keyup', recalculate);
+        const onChangeHandler = () => {
+          recalculate();
+          saveStateToStorage();
+        };
+        el.addEventListener('input', onChangeHandler);
+        el.addEventListener('change', onChangeHandler);
+        el.addEventListener('keyup', onChangeHandler);
       }
     });
 
+    loadStateFromStorage();
     renderSpecRincianTable();
+    renderSavedList();
     renderTimelineTable();
-    setRowType('full');
+    setRowType(currentRowType);
   </script>
 </body>
 </html>
