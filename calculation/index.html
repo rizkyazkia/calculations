@@ -954,7 +954,7 @@
       const calc = hitungTotalHargaCac();
       savedItems.push({
         id: 'item-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-        rowTypeLabel: `${calc.rowTypeLabel} (CAC ${formatNumber(calc.cacWidthValue, 2)} RF)`,
+        rowTypeLabel: `${calc.rowTypeLabel} (CAC ${formatNumber(calc.cacWidthValue, 2)} Raised Floor)`,
         grandTotal: calc.grandTotal
       });
       renderSavedList();
