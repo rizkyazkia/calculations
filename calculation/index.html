@@ -234,10 +234,10 @@
           </div>
         </div>
 
-        <!-- Panel Audit Harga per Item -->
+        <!-- Panel Rincian Qty & Satuan per Item -->
         <div id="audit-breakdown-box" class="hidden no-print bg-white text-slate-800 rounded-lg p-3 text-xs overflow-x-auto">
           <div class="flex items-center justify-between mb-2">
-            <span class="font-bold text-slate-700 uppercase tracking-wider text-[11px]">Rincian Kalkulasi per Item</span>
+            <span class="font-bold text-slate-700 uppercase tracking-wider text-[11px]">Rincian Qty &amp; Satuan per Item</span>
             <span class="text-[11px] text-slate-500" id="audit-width-label">Lebar CAC: 4 RF</span>
           </div>
           <table class="w-full text-left border-collapse text-[11px]">
@@ -246,8 +246,6 @@
                 <th class="py-1.5 px-2">Item</th>
                 <th class="py-1.5 px-2 text-right">Qty</th>
                 <th class="py-1.5 px-2">Satuan</th>
-                <th class="py-1.5 px-2 text-right">Harga Satuan</th>
-                <th class="py-1.5 px-2 text-right">Total</th>
               </tr>
             </thead>
             <tbody id="audit-tbody" class="divide-y divide-slate-100"></tbody>
@@ -385,12 +383,7 @@
           '- Note = Door guide railing should not obstruct raised floor path clearance.'
         ]
       },
-      {
-        itemDescription: 'Ceiling Fixed Panel',
-        detailedSpecification: [
-          '- Ceiling Leaf Panel = Polycarbonate 6mm Size = 600 x 1500mm'
-        ]
-      },
+     
       {
         itemDescription: 'Ceiling Pivot Panel',
         detailedSpecification: [
@@ -511,7 +504,6 @@
       doubleDoorQty: 2,
       doubleDoorRateFull: 29150000,
       doubleDoorRateSingle: 27030000,
-      ceilingFixedRate: 4570000,
       ceilingPivotRate: 5904200,
       containmentLightingRate: 500000,
       structureQty: 1,
@@ -787,7 +779,6 @@
 
       const lines = [
         { name: 'Double door Containment', qty: CATALOG_SPEC.doubleDoorQty, unit: 'set', rate: doubleDoorRate, total: CATALOG_SPEC.doubleDoorQty * doubleDoorRate },
-        { name: 'Ceiling Fixed Panel', qty: 0, unit: 'unit', rate: CATALOG_SPEC.ceilingFixedRate, total: 0 },
         { name: 'Ceiling Pivot Panel', qty: volumeCacsQty, unit: 'unit', rate: CATALOG_SPEC.ceilingPivotRate, total: volumeCacsQty * CATALOG_SPEC.ceilingPivotRate },
         { name: `Containment Structure (${widthTag})`, qty: CATALOG_SPEC.structureQty, unit: 'ls', rate: structureUnitPrice, total: CATALOG_SPEC.structureQty * structureUnitPrice },
         { name: 'Wall Dummy Panel otomatis (600 x 22.000 mm)', qty: autoDummy600, unit: 'ea', rate: CATALOG_SPEC.wallDummy600Rate, total: autoDummy600 * CATALOG_SPEC.wallDummy600Rate },
@@ -839,8 +830,6 @@
           <td class="py-1.5 px-2 font-medium text-slate-800">${escapeHtml(item.name)}</td>
           <td class="py-1.5 px-2 text-right font-semibold">${formatNumber(item.qty, 2)}</td>
           <td class="py-1.5 px-2 text-slate-600">${escapeHtml(item.unit)}</td>
-          <td class="py-1.5 px-2 text-right text-slate-600">${formatRupiah(item.rate)}</td>
-          <td class="py-1.5 px-2 text-right font-bold text-slate-900">${formatRupiah(item.total)}</td>
         </tr>
       `).join('');
     }
