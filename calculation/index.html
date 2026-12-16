@@ -146,7 +146,7 @@
               Lebar CAC 
             </label>
             <div class="flex items-center gap-2">
-              <input type="number" id="cac-width-input" value="" min="0" step="any" placeholder="..."
+              <input type="number" id="cac-width-input" value="" min="1" max="6" step="any" placeholder="1 - 6 RF"
                 class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-bold text-slate-800" />
               <span class="text-xs font-medium text-slate-600 bg-slate-100 px-3 py-2 rounded-lg border border-slate-200 whitespace-nowrap">
                 Raised Floor
@@ -841,9 +841,12 @@
 
       const volumeCacsQty = rf.val;
       const hasVolumeCacs = rf.hasValue;
-      const hasAnyInput = hasVolumeCacs || cacWidthInp.hasValue || d600Man.hasValue || d800Man.hasValue || sMan600.hasValue || sMan800.hasValue;
+      // TOTAL HARGA CACS / SET baru aktif dihitung saat Volume CACS (Panjang CAC) sudah terisi
+      const hasAnyInput = hasVolumeCacs;
 
-      const cacWidthValue = cacWidthInp.hasValue ? cacWidthInp.val : 4;
+      // Lebar CAC didukung dari 1 RF sampai 6 RF (default 4 RF jika kosong)
+      const rawWidth = cacWidthInp.hasValue ? cacWidthInp.val : 4;
+      const cacWidthValue = Math.min(6, Math.max(1, rawWidth));
 
       // Sesuai sheet Excel: G11 = E5 * 6.890.000, Support G24/G26 = 0.25 * G11
       const structureUnitPrice = volumeCacsQty * CATALOG_SPEC.structureRatePerVol;
@@ -865,13 +868,19 @@
         };
       }
 
-      // Single row Wall Dummy otomatis di Excel:
-      // - 600 mm: =(E5+2) pada lebar 4 RF dan =(E5+1) pada lebar 3 RF (saat E5 > 0)
-      // - 800 mm: =(E5+1) pada lebar 4 RF maupun 3 RF (saat E5 > 0)
+      // Skala lebar 1 RF s.d. 6 RF (titik acuan Excel: 3 RF = 0.3 & +1, 4 RF = 0.4 & +2)
+      const extra600Map = { 1: 0, 2: 1, 3: 1, 4: 2, 5: 2, 6: 3 };
+      const roundedRfKey = Math.min(6, Math.max(1, Math.round(cacWidthValue)));
+      const extra600 = Object.prototype.hasOwnProperty.call(extra600Map, roundedRfKey)
+        ? extra600Map[roundedRfKey]
+        : Math.max(0, Math.round(cacWidthValue - 2));
+
+      // Single row Wall Dummy otomatis:
+      // - 600 mm: E5 + extra600 (1 RF->0, 2 RF->1, 3 RF->1, 4 RF->2, 5 RF->2, 6 RF->3)
+      // - 800 mm: =(E5+1) (saat E5 > 0)
       let autoDummy600 = 0;
       let autoDummy800 = 0;
       if (currentRowType === 'single' && hasVolumeCacs) {
-        const extra600 = Math.abs(cacWidthValue - 3) < Math.abs(cacWidthValue - 4) ? 1 : 2;
         autoDummy600 = volumeCacsQty + extra600;
         autoDummy800 = volumeCacsQty + 1;
       }
@@ -879,10 +888,9 @@
       const manualDummy600 = currentRowType === 'full' ? d600Man.val : sMan600.val;
       const manualDummy800 = currentRowType === 'full' ? d800Man.val : sMan800.val;
 
-      // Blank Panel (m2):
-      // - Lebar 4 RF: =(E5*0.6*0.4)*4 (= 0.96 * E5)
-      // - Lebar 3 RF: =(E5*0.6*0.3)*4 (= 0.72 * E5)
-      const blankFactor = Math.abs(cacWidthValue - 3) < Math.abs(cacWidthValue - 4) ? 0.3 : 0.4;
+      // Blank Panel (m2) skala 1 RF s.d. 6 RF:
+      // 1 RF=0.1, 2 RF=0.2, 3 RF=0.3, 4 RF=0.4, 5 RF=0.5, 6 RF=0.6
+      const blankFactor = Number((0.1 * cacWidthValue).toFixed(4));
       const blankPanelM2 = Number(((volumeCacsQty * 0.6 * blankFactor) * 4).toFixed(4));
 
       const installTestCommQty = volumeCacsQty;
