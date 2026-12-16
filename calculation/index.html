@@ -121,17 +121,17 @@
           <label for="rf-ref-input" class="block text-xs font-semibold text-slate-700 uppercase tracking-wider">
             2. VOLUME CACS 
           </label>
-          <label for="cac-width-input" class="block text-xs font-medium text-slate-700">
-              Lebar CAC 
-            </labe
+          
           <div class="flex items-center gap-2">
             <input type="number" id="rf-ref-input" value="" min="0" step="any" placeholder="..."
-              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-bold text-blue-700" />
-            <span class="text-xs font-medium text-slate-600 bg-slate-100 px-3 py-2 rounded-lg border border-slate-200 whitespace-nowrap">
-              Raised Floor
-            </span>
+              class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-bold text-blue-800" />
+              <span class="text-xs font-medium text-slate-600 bg-slate-100 px-3 py-2 rounded-lg border border-slate-200 whitespace-nowrap">
+                Raised Floor
+              </span>
           </div>
-
+ <label for="cac-width-input" class="block text-xs font-medium text-slate-600">
+              Panjang CAC 
+          </label>
           <div class="space-y-1 pt-1">
             <label for="cac-width-input" class="block text-xs font-medium text-slate-700">
               Lebar CAC 
@@ -380,11 +380,10 @@
   <script>
     const ITEM_SPECS = [
       {
-        itemDescription: 'Double door Containment',
+        itemDescription: 'Door Containment',
         detailedSpecification: [
           '- Door Type = Sliding',
           '- Door Opening = 1200W x 2200 H mm',
-          '- Door Leaf Quantity = 2unit',
           '- Door Leaf Panel = Polycarbonate Clear 6mm',
           '- Door Color = Coating white/Black',
           '- Door Frame = Aluminium',
@@ -466,19 +465,19 @@
       {
         itemDescription: 'Cable Power for Pivot Ceiling Integrated to Fire Alarm',
         detailedSpecification: [
-          '- NYMHY Cable 3x2,5mm'
+          '- FRC Cable 3x2,5mm'
         ]
       },
       {
         itemDescription: 'From the power supply room to the MCFA',
         detailedSpecification: [
-          '- NYMHY Cable 2x1,5mm'
+          '- FRC Cable 2x1,5mm'
         ]
       },
       {
         itemDescription: 'From the power supply room to the ceiling containment',
         detailedSpecification: [
-          '- NYMHY Cable 2x1,5mm'
+          '- FRC Cable 2x1,5mm'
         ]
       },
       {
@@ -521,7 +520,6 @@
       doubleDoorRateSingle: 27030000,
       ceilingFixedRate: 0,
       ceilingPivotRate: 5695000,
-      containmentLightingRate: 0,
       structureQty: 1,
       baseWidthRf: 3,
       structureBaseRatePerVol: 6350000,
