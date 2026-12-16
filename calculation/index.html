@@ -383,7 +383,12 @@
           '- Note = Door guide railing should not obstruct raised floor path clearance.'
         ]
       },
-     
+      {
+        itemDescription: 'Ceiling Fixed Panel',
+        detailedSpecification: [
+          '- Ceiling Leaf Panel = Polycarbonate 6mm Size = 600 x 1500mm'
+        ]
+      },
       {
         itemDescription: 'Ceiling Pivot Panel',
         detailedSpecification: [
@@ -499,35 +504,36 @@
     const TIMELINE_CYCLE = [null, 'progress', 'done', 'enddate'];
     let timelineState = DEFAULT_TIMELINE_ROWS.map(r => ({ ...r, weeks: [...r.weeks] }));
 
-    // Sesuai formula sheet (contoh G11 = E5 * 6850000 untuk 4 RF dan E5 * 6350000 untuk 3 RF)
+    // Harga satuan diperbarui sesuai 2 lampiran terbaru (Full row & Single row)
     const CATALOG_SPEC = {
       doubleDoorQty: 2,
       doubleDoorRateFull: 29150000,
       doubleDoorRateSingle: 27030000,
-      ceilingPivotRate: 5904200,
-      containmentLightingRate: 500000,
+      ceilingFixedRate: 0,
+      ceilingPivotRate: 5695000,
+      containmentLightingRate: 0,
       structureQty: 1,
       baseWidthRf: 3,
       structureBaseRatePerVol: 6350000,
       structureRateSlopePerRf: 500000,
       autoDummy600PerVolume: 1,
-      wallDummy600Rate: 4002560,
+      wallDummy600Rate: 5136760,
       autoDummy800PerVolume: 1,
-      wallDummy800Rate: 6800000,
+      wallDummy800Rate: 4532560,
       blankPanelM2PerVolume: 0.48,
       blankPanelRate: 2995000,
       controlBoxQty: 1,
-      controlBoxRate: 20200000,
+      controlBoxRate: 21420000,
       cablePivotQty: 100,
-      cablePivotRate: 100000,
+      cablePivotRate: 116600,
       cableToMcfaQty: 100,
-      cableToMcfaRate: 65000,
+      cableToMcfaRate: 79500,
       cableToPowerRoomQty: 0,
-      cableToPowerRoomRate: 35000,
+      cableToPowerRoomRate: 0,
       cableToCeilingQty: 100,
-      cableToCeilingRate: 40000,
+      cableToCeilingRate: 53000,
       trayConduitQty: 50,
-      trayConduitRate: 500000,
+      trayConduitRate: 350000,
       supportQty: 1,
       supportBaseRatePerVol: 1587500,
       supportRateSlopePerRf: 125000,
@@ -785,12 +791,10 @@
         { name: 'Wall Dummy Panel manual (600 x 22.000 mm)', qty: manualDummy600, unit: 'ea', rate: CATALOG_SPEC.wallDummy600Rate, total: manualDummy600 * CATALOG_SPEC.wallDummy600Rate },
         { name: 'Wall Dummy Panel otomatis (800 x 22.000 mm)', qty: autoDummy800, unit: 'ea', rate: CATALOG_SPEC.wallDummy800Rate, total: autoDummy800 * CATALOG_SPEC.wallDummy800Rate },
         { name: 'Wall Dummy Panel manual (800 x 22.000 mm)', qty: manualDummy800, unit: 'ea', rate: CATALOG_SPEC.wallDummy800Rate, total: manualDummy800 * CATALOG_SPEC.wallDummy800Rate },
-        { name: 'Containment Lighting', qty: 0, unit: 'unit', rate: CATALOG_SPEC.containmentLightingRate, total: 0 },
         { name: 'Blank Panel', qty: blankPanelM2, unit: 'm²', rate: CATALOG_SPEC.blankPanelRate, total: blankPanelM2 * CATALOG_SPEC.blankPanelRate },
         { name: 'Control Box Roof Pivot Closure', qty: CATALOG_SPEC.controlBoxQty, unit: 'set', rate: CATALOG_SPEC.controlBoxRate, total: CATALOG_SPEC.controlBoxQty * CATALOG_SPEC.controlBoxRate },
         { name: 'Cable Power for Pivot Ceiling Integrated to Fire Alarm', qty: CATALOG_SPEC.cablePivotQty, unit: 'm', rate: CATALOG_SPEC.cablePivotRate, total: CATALOG_SPEC.cablePivotQty * CATALOG_SPEC.cablePivotRate },
         { name: 'From the power supply room to the MCFA', qty: CATALOG_SPEC.cableToMcfaQty, unit: 'm', rate: CATALOG_SPEC.cableToMcfaRate, total: CATALOG_SPEC.cableToMcfaQty * CATALOG_SPEC.cableToMcfaRate },
-        { name: 'Dari ruang power supply ke ceiling containment (35.000)', qty: CATALOG_SPEC.cableToPowerRoomQty, unit: 'm', rate: CATALOG_SPEC.cableToPowerRoomRate, total: CATALOG_SPEC.cableToPowerRoomQty * CATALOG_SPEC.cableToPowerRoomRate },
         { name: 'From the power supply room to the ceiling containment', qty: CATALOG_SPEC.cableToCeilingQty, unit: 'm', rate: CATALOG_SPEC.cableToCeilingRate, total: CATALOG_SPEC.cableToCeilingQty * CATALOG_SPEC.cableToCeilingRate },
         { name: 'Tray Conduit power cable', qty: CATALOG_SPEC.trayConduitQty, unit: 'm', rate: CATALOG_SPEC.trayConduitRate, total: CATALOG_SPEC.trayConduitQty * CATALOG_SPEC.trayConduitRate },
         { name: `Support Material (${widthTag})`, qty: CATALOG_SPEC.supportQty, unit: 'ls', rate: supportUnitPrice, total: CATALOG_SPEC.supportQty * supportUnitPrice },
