@@ -85,7 +85,7 @@
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2 no-print">
-        <span id="autosave-status" class="text-[11px] font-medium text-emerald-300 bg-emerald-950/70 border border-emerald-700/60 px-2.5 py-1 rounded-lg">
+        <span id="autosave-status" class="text-[11px] font-medium text-emerald-300 bg-emerald-950/70 border border-emerald-700/60 px-2.5 py-1 rounded-lg" >
           Riwayat otomatis tersimpan
         </span>
         <button id="btn-reset-all" type="button" onclick="resetAllInputs()"
@@ -170,7 +170,7 @@
 
             <div class="space-y-1">
               <label for="full-dummy-600" class="block text-xs font-medium text-slate-700">
-                Wall Dummy Panel Manual 600 x 2200 mm (ea)
+                Wall Dummy Panel Manual 600 x 22.000 mm (ea)
               </label>
               <input type="number" id="full-dummy-600" value="" min="0" step="1" placeholder="..."
                 class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold" />
@@ -178,7 +178,7 @@
 
             <div class="space-y-1">
               <label for="full-dummy-800" class="block text-xs font-medium text-slate-700">
-                Wall Dummy Panel Manual 800 x 2200 mm (ea)
+                Wall Dummy Panel Manual 800 x 22.000 mm (ea)
               </label>
               <input type="number" id="full-dummy-800" value="" min="0" step="1" placeholder="..."
                 class="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 font-semibold" />
@@ -404,13 +404,13 @@
       {
         itemDescription: 'Ceiling Fixed Panel',
         detailedSpecification: [
-          '- Ceiling Leaf Panel = Polycarbonate 6mm Size = 600 x 1200mm'
+          '- Ceiling Leaf Panel = Polycarbonate 6mm Size = 600 x 1500mm'
         ]
       },
       {
         itemDescription: 'Ceiling Pivot Panel',
         detailedSpecification: [
-          '- Ceiling Pivot 600x1200mm',
+          '- Ceiling Pivot 600x1500mm',
           '- Ceiling Leaf Panel = Polycarbonate 6mm',
           '- Ceiling Lock = Magnetic, relay normal close',
           '- Note = With fire alarm integration'
@@ -433,28 +433,28 @@
         itemDescription: 'Wall Dummy Panel otomatis',
         detailedSpecification: [
           '- Polycarbonate 6mm with aluminium frame',
-          '- Size 600mm X 2200mm'
+          '- Size 600mm X 22.000mm'
         ]
       },
       {
         itemDescription: 'Wall Dummy Panel manual',
         detailedSpecification: [
           '- Polycarbonate 6mm with aluminium frame',
-          '- Size 600mm X 2200mm'
+          '- Size 600mm X 22.000mm'
         ]
       },
       {
         itemDescription: 'Wall Dummy Panel otomatis',
         detailedSpecification: [
           '- Polycarbonate 6mm with aluminium frame',
-          '- Size 800mm X 2200mm'
+          '- Size 800mm X 22.000mm'
         ]
       },
       {
         itemDescription: 'Wall Dummy Panel manual',
         detailedSpecification: [
           '- Polycarbonate 6mm with aluminium frame',
-          '- Size 800mm X 2200mm'
+          '- Size 800mm X 22.000mm'
         ]
       },
       {
@@ -527,16 +527,15 @@
       doubleDoorQty: 2,
       doubleDoorRateFull: 29150000,
       doubleDoorRateSingle: 27030000,
+      ceilingFixedQty: 0,
+      ceilingFixedRate: 4570000,
       ceilingPivotRate: 5695000,
+      containmentLightingQty: 0,
+      containmentLightingRate: 500000,
       structureQty: 1,
-      baseWidthRf: 3,
-      structureBaseRatePerVol:  6890000,
-      structureRateSlopePerRf: 500000,
-      autoDummy600PerVolume: 1,
+      structureRatePerVol: 6890000,
       wallDummy600Rate: 5136760,
-      autoDummy800PerVolume: 1,
       wallDummy800Rate: 4532560,
-      blankPanelM2PerVolume: 0.48,
       blankPanelRate: 2995000,
       controlBoxQty: 1,
       controlBoxRate: 21420000,
@@ -545,15 +544,13 @@
       cableToMcfaQty: 100,
       cableToMcfaRate: 79500,
       cableToPowerRoomQty: 0,
-      cableToPowerRoomRate: 0,
+      cableToPowerRoomRate: 35000,
       cableToCeilingQty: 100,
       cableToCeilingRate: 53000,
       trayConduitQty: 50,
       trayConduitRate: 350000,
       supportQty: 1,
-      supportBaseRatePerVol:  1722500,
-      supportRateSlopePerRf: 125000,
-      installTestCommPerVolume: 1,
+      supportRatioOfStructure: 0.25,
       installTestCommRate: 2800000
     };
 
@@ -847,13 +844,10 @@
       const hasAnyInput = hasVolumeCacs || cacWidthInp.hasValue || d600Man.hasValue || d800Man.hasValue || sMan600.hasValue || sMan800.hasValue;
 
       const cacWidthValue = cacWidthInp.hasValue ? cacWidthInp.val : 4;
-      const deltaRf = cacWidthValue - CATALOG_SPEC.baseWidthRf;
-      const structTarifPerVol = CATALOG_SPEC.structureBaseRatePerVol + (deltaRf * CATALOG_SPEC.structureRateSlopePerRf);
-      const suppTarifPerVol = CATALOG_SPEC.supportBaseRatePerVol + (deltaRf * CATALOG_SPEC.supportRateSlopePerRf);
 
-      // Harga satuan Containment Structure (ls) = Volume CACS * tarif/RF (sesuai =E5*6850000 di sheet)
-      const structureUnitPrice = volumeCacsQty * structTarifPerVol;
-      const supportUnitPrice = volumeCacsQty * suppTarifPerVol;
+      // Sesuai sheet Excel: G11 = E5 * 6.890.000, Support G24/G26 = 0.25 * G11
+      const structureUnitPrice = volumeCacsQty * CATALOG_SPEC.structureRatePerVol;
+      const supportUnitPrice = CATALOG_SPEC.supportRatioOfStructure * structureUnitPrice;
 
       if (!hasAnyInput) {
         return {
@@ -864,27 +858,35 @@
           hasAnyInput: false,
           autoDummy600: 0,
           autoDummy800: 0,
-          structTarifPerVol,
-          structureUnitPrice,
+          structTarifPerVol: CATALOG_SPEC.structureRatePerVol,
+          structureUnitPrice: 0,
           lines: [],
           grandTotal: 0
         };
       }
 
-      const autoDummy600 = (currentRowType === 'single' && hasVolumeCacs)
-        ? Math.round(volumeCacsQty * CATALOG_SPEC.autoDummy600PerVolume)
-        : 0;
-      const autoDummy800 = (currentRowType === 'single' && hasVolumeCacs)
-        ? Math.round(volumeCacsQty * CATALOG_SPEC.autoDummy800PerVolume)
-        : 0;
+      // Single row Wall Dummy otomatis di Excel:
+      // - 600 mm: =(E5+2) pada lebar 4 RF dan =(E5+1) pada lebar 3 RF (saat E5 > 0)
+      // - 800 mm: =(E5+1) pada lebar 4 RF maupun 3 RF (saat E5 > 0)
+      let autoDummy600 = 0;
+      let autoDummy800 = 0;
+      if (currentRowType === 'single' && hasVolumeCacs) {
+        const extra600 = Math.abs(cacWidthValue - 3) < Math.abs(cacWidthValue - 4) ? 1 : 2;
+        autoDummy600 = volumeCacsQty + extra600;
+        autoDummy800 = volumeCacsQty + 1;
+      }
 
       const manualDummy600 = currentRowType === 'full' ? d600Man.val : sMan600.val;
       const manualDummy800 = currentRowType === 'full' ? d800Man.val : sMan800.val;
 
-      const blankPanelM2 = Number((volumeCacsQty * CATALOG_SPEC.blankPanelM2PerVolume).toFixed(2));
-      const installTestCommQty = hasVolumeCacs ? Math.round(volumeCacsQty * CATALOG_SPEC.installTestCommPerVolume) : 0;
+      // Blank Panel (m2):
+      // - Lebar 4 RF: =(E5*0.6*0.4)*4 (= 0.96 * E5)
+      // - Lebar 3 RF: =(E5*0.6*0.3)*4 (= 0.72 * E5)
+      const blankFactor = Math.abs(cacWidthValue - 3) < Math.abs(cacWidthValue - 4) ? 0.3 : 0.4;
+      const blankPanelM2 = Number(((volumeCacsQty * 0.6 * blankFactor) * 4).toFixed(4));
 
-      const widthTag = `${formatNumber(cacWidthValue, 2)} RF`;
+      const installTestCommQty = volumeCacsQty;
+      const widthTag = `${formatNumber(cacWidthValue, 0)} RF`;
 
       const doubleDoorRate = currentRowType === 'single'
         ? CATALOG_SPEC.doubleDoorRateSingle
@@ -894,10 +896,10 @@
         { name: 'Double door Containment', qty: CATALOG_SPEC.doubleDoorQty, unit: 'set', rate: doubleDoorRate, total: CATALOG_SPEC.doubleDoorQty * doubleDoorRate },
         { name: 'Ceiling Pivot Panel', qty: volumeCacsQty, unit: 'unit', rate: CATALOG_SPEC.ceilingPivotRate, total: volumeCacsQty * CATALOG_SPEC.ceilingPivotRate },
         { name: `Containment Structure (${widthTag})`, qty: CATALOG_SPEC.structureQty, unit: 'ls', rate: structureUnitPrice, total: CATALOG_SPEC.structureQty * structureUnitPrice },
-        { name: 'Wall Dummy Panel otomatis (600 x 2200 mm)', qty: autoDummy600, unit: 'ea', rate: CATALOG_SPEC.wallDummy600Rate, total: autoDummy600 * CATALOG_SPEC.wallDummy600Rate },
-        { name: 'Wall Dummy Panel manual (600 x 2200 mm)', qty: manualDummy600, unit: 'ea', rate: CATALOG_SPEC.wallDummy600Rate, total: manualDummy600 * CATALOG_SPEC.wallDummy600Rate },
-        { name: 'Wall Dummy Panel otomatis (800 x 2200 mm)', qty: autoDummy800, unit: 'ea', rate: CATALOG_SPEC.wallDummy800Rate, total: autoDummy800 * CATALOG_SPEC.wallDummy800Rate },
-        { name: 'Wall Dummy Panel manual (800 x 2200 mm)', qty: manualDummy800, unit: 'ea', rate: CATALOG_SPEC.wallDummy800Rate, total: manualDummy800 * CATALOG_SPEC.wallDummy800Rate },
+        { name: 'Wall Dummy Panel otomatis (600 x 22.000 mm)', qty: autoDummy600, unit: 'ea', rate: CATALOG_SPEC.wallDummy600Rate, total: autoDummy600 * CATALOG_SPEC.wallDummy600Rate },
+        { name: 'Wall Dummy Panel manual (600 x 22.000 mm)', qty: manualDummy600, unit: 'ea', rate: CATALOG_SPEC.wallDummy600Rate, total: manualDummy600 * CATALOG_SPEC.wallDummy600Rate },
+        { name: 'Wall Dummy Panel otomatis (800 x 22.000 mm)', qty: autoDummy800, unit: 'ea', rate: CATALOG_SPEC.wallDummy800Rate, total: autoDummy800 * CATALOG_SPEC.wallDummy800Rate },
+        { name: 'Wall Dummy Panel manual (800 x 22.000 mm)', qty: manualDummy800, unit: 'ea', rate: CATALOG_SPEC.wallDummy800Rate, total: manualDummy800 * CATALOG_SPEC.wallDummy800Rate },
         { name: 'Blank Panel', qty: blankPanelM2, unit: 'm²', rate: CATALOG_SPEC.blankPanelRate, total: blankPanelM2 * CATALOG_SPEC.blankPanelRate },
         { name: 'Control Box Roof Pivot Closure', qty: CATALOG_SPEC.controlBoxQty, unit: 'set', rate: CATALOG_SPEC.controlBoxRate, total: CATALOG_SPEC.controlBoxQty * CATALOG_SPEC.controlBoxRate },
         { name: 'Cable Power for Pivot Ceiling Integrated to Fire Alarm', qty: CATALOG_SPEC.cablePivotQty, unit: 'm', rate: CATALOG_SPEC.cablePivotRate, total: CATALOG_SPEC.cablePivotQty * CATALOG_SPEC.cablePivotRate },
@@ -918,7 +920,7 @@
         hasAnyInput,
         autoDummy600,
         autoDummy800,
-        structTarifPerVol,
+        structTarifPerVol: CATALOG_SPEC.structureRatePerVol,
         structureUnitPrice,
         lines,
         grandTotal
