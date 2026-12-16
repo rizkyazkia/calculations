@@ -272,26 +272,29 @@
         </div>
       </div>
 
-      <!-- Rincian Spesifikasi Item (Tampilan Sederhana) -->
+      <!-- Rincian Spesifikasi Item dengan Scroll -->
       <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden card-shadow">
-        <div class="px-4 py-3 border-b border-slate-200 bg-slate-50 flex items-center justify-between gap-2">
+        <div class="px-5 py-4 bg-gradient-to-r from-slate-900 to-slate-800 text-white flex items-center justify-between gap-3">
           <div>
-            <h3 class="font-semibold text-sm text-slate-900">Rincian Spesifikasi Item</h3>
-            <p class="text-[11px] text-slate-500">CACS DATA HALL • A. CONTAINMENT 1-5</p>
+            <h3 class="font-semibold text-sm sm:text-base tracking-tight">Rincian Spesifikasi Item</h3>
+            <p class="text-[11px] text-slate-300 mt-0.5">ITEM DESCRIPTION &amp; DETAILED SPECIFICATION </p>
           </div>
           <button type="button" onclick="copySpecSummary()" id="btn-copy"
-            class="no-print px-2.5 py-1 text-xs font-medium bg-white hover:bg-slate-100 text-slate-700 rounded-md border border-slate-300 transition shrink-0">
+            class="no-print px-3 py-1.5 text-xs font-medium bg-white/10 hover:bg-white/20 text-white rounded-lg border border-white/15 transition shrink-0">
             Salin Rincian
           </button>
         </div>
 
         <div class="spec-scroll-area">
-          <table class="w-full text-xs sm:text-[13px] text-left border-collapse">
-            <thead class="sticky top-0 z-10 bg-white border-b border-slate-300 text-slate-700">
-              <tr>
-                <th class="px-3 py-2 font-semibold w-10 text-center border-r border-slate-200">NO</th>
-                <th class="px-4 py-2 font-semibold w-4/12 border-r border-slate-200">ITEM DESCRIPTION</th>
-                <th class="px-4 py-2 font-semibold">DETAILED SPECIFICATION</th>
+          <table class="w-full text-sm text-left border-collapse">
+            <thead class="sticky top-0 z-10">
+              <tr class="bg-amber-300 text-slate-900 border-b border-amber-400 shadow-xs">
+                <th class="px-5 py-3 text-xs font-bold uppercase tracking-wider w-5/12 border-r border-amber-400/70">
+                  ITEM DESCRIPTION
+                </th>
+                <th class="px-5 py-3 text-xs font-bold uppercase tracking-wider w-7/12">
+                  DETAILED SPECIFICATION
+                </th>
               </tr>
             </thead>
             <tbody id="spec-rincian-tbody" class="divide-y divide-slate-200 bg-white"></tbody>
@@ -386,31 +389,15 @@
   <script>
     const ITEM_SPECS = [
       {
-        itemDescription: 'Door Containment',
+        itemDescription: 'Double door Containment',
         detailedSpecification: [
-          '- Door Type = Sliding',
-          '- Door Opening = 1200W x 2200 H mm',
-          '- Door Leaf Panel = Polycarbonate Clear 6mm',
-          '- Door Color = Coating white/Black',
-          '- Door Frame = Aluminium',
-          '- Door Closer = Yes (tipe pegas)',
-          '- Door Holder = Yes',
-          '- Note = Door guide railing should not obstruct raised floor path clearance.'
+          '- Manual Sliding with solid clear polycarbonate 7mm and film glass material'
         ]
       },
       {
-        itemDescription: 'Ceiling Fixed Panel',
+        itemDescription: 'Ceiling Containment',
         detailedSpecification: [
-          '- Ceiling Leaf Panel = Polycarbonate 6mm Size = 600 x 1500mm'
-        ]
-      },
-      {
-        itemDescription: 'Ceiling Pivot Panel',
-        detailedSpecification: [
-          '- Ceiling Pivot 600x1500mm',
-          '- Ceiling Leaf Panel = Polycarbonate 6mm',
-          '- Ceiling Lock = Magnetic, relay normal close',
-          '- Note = With fire alarm integration'
+          '- Ceiling Leaf Panel = Polycarbonate 6mm Size = 600 x 1200mm'
         ]
       },
       {
@@ -421,41 +408,7 @@
         ]
       },
       {
-        itemDescription: 'Containment Lighting',
-        detailedSpecification: [
-          'LED Strip Lamp with housing'
-        ]
-      },
-      {
-        itemDescription: 'Wall Dummy Panel otomatis',
-        detailedSpecification: [
-          '- Polycarbonate 6mm with aluminium frame',
-          '- Size 600mm X 22.000mm'
-        ]
-      },
-      {
-        itemDescription: 'Wall Dummy Panel manual',
-        detailedSpecification: [
-          '- Polycarbonate 6mm with aluminium frame',
-          '- Size 600mm X 22.000mm'
-        ]
-      },
-      {
-        itemDescription: 'Wall Dummy Panel otomatis',
-        detailedSpecification: [
-          '- Polycarbonate 6mm with aluminium frame',
-          '- Size 800mm X 22.000mm'
-        ]
-      },
-      {
-        itemDescription: 'Wall Dummy Panel manual',
-        detailedSpecification: [
-          '- Polycarbonate 6mm with aluminium frame',
-          '- Size 800mm X 22.000mm'
-        ]
-      },
-      {
-        itemDescription: 'Blank Panel',
+        itemDescription: 'Dummy Panel and Blank Panel CACS',
         detailedSpecification: [
           '- Polycarbonate 6mm with aluminium frame'
         ]
@@ -463,34 +416,15 @@
       {
         itemDescription: 'Control Box Roof Pivot Closure',
         detailedSpecification: [
-          '- Note: Complete with power supply 24 Volt and integration with fire system.',
-          '- Power Supply 24 Volt',
-          '- 19 Box for Power Supply dim. 2RU'
+          '- Note: Complete with power supply 24 Volt and integration with fire system.'
         ]
       },
       {
-        itemDescription: 'Cable Power for Pivot Ceiling Integrated to Fire Alarm',
+        itemDescription: 'Cable Power for Pivot Ceiling Integrated to Fire Alarm and to MCFA',
         detailedSpecification: [
-          '- FRC Cable 3x2,5mm'
-        ]
-      },
-      {
-        itemDescription: 'From the power supply room to the MCFA',
-        detailedSpecification: [
-          '- FRC Cable 2x1,5mm'
-        ]
-      },
-      {
-        itemDescription: 'From the power supply room to the ceiling containment',
-        detailedSpecification: [
-          '- FRC Cable 2x1,5mm'
-        ]
-      },
-      {
-        itemDescription: 'Tray Conduit power cable',
-        detailedSpecification: [
-          '- From the power supply room to the local panel',
-          '- From the main panel to the machine'
+          '- FRC Cable 3x2,5mm',
+          "'- NYMHY Cable 2x1,5mm",
+          "'- Galvaniz Conduit"
         ]
       },
       {
@@ -500,7 +434,7 @@
         ]
       },
       {
-        itemDescription: 'Installation & Test Comm',
+        itemDescription: 'Installation Services & Test Comm',
         detailedSpecification: [
           '- Testcomm consist of : integrity test with fire alarm, terminal voltage test, and visibility EM lock indicator.',
           '- Note: Implementation and test report'
@@ -775,32 +709,31 @@
       if (!tbody) return;
       tbody.innerHTML = '';
 
-      const lines = ['CACS DATA HALL - A. CONTAINMENT 1-5'];
+      const lines = ['ITEM DESCRIPTION & DETAILED SPECIFICATION:'];
 
-      ITEM_SPECS.forEach((row, idx) => {
+      ITEM_SPECS.forEach((row) => {
         const hasItem = Boolean(row.itemDescription && row.itemDescription.trim());
         const hasSpec = Array.isArray(row.detailedSpecification) && row.detailedSpecification.length > 0;
 
         const itemHtml = hasItem
-          ? `<span class="font-medium text-slate-800">${escapeHtml(row.itemDescription)}</span>`
+          ? `<span class="font-semibold text-slate-800">${escapeHtml(row.itemDescription)}</span>`
           : '';
 
         const specHtml = hasSpec
           ? row.detailedSpecification
-              .map(line => `<span class="spec-line text-slate-600 text-xs leading-snug">${escapeHtml(line)}</span>`)
+              .map(line => `<span class="spec-line text-slate-600 text-xs sm:text-[13px] leading-relaxed">${escapeHtml(line)}</span>`)
               .join('')
           : '';
 
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50 transition-colors align-top';
+        tr.className = 'hover:bg-blue-50/30 transition-colors align-top';
         tr.innerHTML = `
-          <td class="px-3 py-2.5 text-center text-slate-600 border-r border-slate-200">${idx + 1}</td>
-          <td class="px-4 py-2.5 border-r border-slate-200">${itemHtml}</td>
-          <td class="px-4 py-2.5 space-y-0.5">${specHtml}</td>
+          <td class="px-5 py-3.5 border-r border-slate-100">${itemHtml}</td>
+          <td class="px-5 py-3.5 space-y-1">${specHtml}</td>
         `;
         tbody.appendChild(tr);
 
-        lines.push(`${idx + 1}. ${hasItem ? row.itemDescription : ''} - ${hasSpec ? row.detailedSpecification.join(' | ') : ''}`);
+        lines.push(`- ${hasItem ? row.itemDescription : ''}: ${hasSpec ? row.detailedSpecification.join(' | ') : ''}`);
       });
 
       lastCopiedText = lines.join('\n');
